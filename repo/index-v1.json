@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795949732039,
+    "timestamp": 1796644568032,
     "version": 20000,
     "name": "Pulse Music Repository",
     "icon": "icon.png",
@@ -26,14 +26,62 @@
       "categories": [
         "Multimedia"
       ],
-      "suggestedVersionCode": 130,
-      "suggestedVersionName": "4.2.10",
+      "suggestedVersionCode": 131,
+      "suggestedVersionName": "4.2.11",
       "added": 1791773914899,
-      "lastUpdated": 1795949732039
+      "lastUpdated": 1796644568032
     }
   ],
   "packages": {
     "com.pulse.music": [
+      {
+        "added": 1796644568226,
+        "apkName": "PulseMusic-v4.2.11-x86_64.apk",
+        "hash": "e88a2d772a8e37969da267dbc60920045356c83d3656ca0e2568d1c6dbaace99",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "com.pulse.music",
+        "size": 31894772,
+        "targetSdkVersion": 34,
+        "versionCode": 131,
+        "versionName": "4.2.11"
+      },
+      {
+        "added": 1796644568170,
+        "apkName": "PulseMusic-v4.2.11-armeabi-v7a.apk",
+        "hash": "c54cff8d24681035008a311031da03822b27d0fc26f9d86726cb085e8db125a9",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "com.pulse.music",
+        "size": 30393428,
+        "targetSdkVersion": 34,
+        "versionCode": 131,
+        "versionName": "4.2.11"
+      },
+      {
+        "added": 1796644568111,
+        "apkName": "PulseMusic-v4.2.11-arm64-v8a.apk",
+        "hash": "cdc6dbd8ce2e49a35592429ca048c121db5a86716a4c579204c03a3c1ebfde19",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "com.pulse.music",
+        "size": 30429297,
+        "targetSdkVersion": 34,
+        "versionCode": 131,
+        "versionName": "4.2.11"
+      },
+      {
+        "added": 1796644568032,
+        "apkName": "PulseMusic-v4.2.11-Universal.apk",
+        "hash": "e793d9f4e3105fe87759603719873a554fec1c3174694a431fc19e77a89bd602",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "com.pulse.music",
+        "size": 58298406,
+        "targetSdkVersion": 34,
+        "versionCode": 131,
+        "versionName": "4.2.11"
+      },
       {
         "added": 1795949732244,
         "apkName": "PulseMusic-v4.2.10-x86_64.apk",
