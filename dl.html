@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Downloading Pulse Music v4.1.4...</title>
+  <title>Downloading Pulse Music v4.2.15...</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/muthumanikandanb2005-ux/PulseMusic/main/fastlane/metadata/android/en-US/images/pulse_circle_icon.png">
   <style>
     :root {
       --bg: #0c0e14;
       --card: #151822;
-      --primary: #fa2d48;
-      --accent: #ff2e63;
-      --gold: #ffd700;
+      --primary: #c05800;
+      --accent: #713600;
+      --gold: #fdfbd4;
       --cyan: #00d2ff;
       --text: #f0f2f8;
       --muted: #8b92a8;
@@ -29,7 +29,7 @@
       padding: 20px;
       overflow-x: hidden;
       background-image: 
-        radial-gradient(circle at 50% 10%, rgba(250, 45, 72, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 50% 10%, rgba(192, 88, 0, 0.16) 0%, transparent 60%),
         radial-gradient(circle at 80% 80%, rgba(0, 210, 255, 0.08) 0%, transparent 50%);
     }
     .dl-card {
@@ -53,7 +53,7 @@
       width: 96px;
       height: 96px;
       border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(250, 45, 72, 0.35);
+      box-shadow: 0 12px 30px rgba(192, 88, 0, 0.35);
       position: relative;
       z-index: 2;
     }
@@ -150,7 +150,7 @@
       border-color: var(--primary);
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(250, 45, 72, 0.3);
+      box-shadow: 0 4px 12px rgba(192, 88, 0, 0.3);
     }
     .btn-download {
       display: inline-flex;
@@ -165,14 +165,14 @@
       font-weight: 700;
       border-radius: 16px;
       font-size: 1rem;
-      box-shadow: 0 8px 24px rgba(250, 45, 72, 0.4);
+      box-shadow: 0 8px 24px rgba(192, 88, 0, 0.38);
       transition: all 0.2s;
       border: none;
       cursor: pointer;
     }
     .btn-download:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(250, 45, 72, 0.5);
+      box-shadow: 0 12px 30px rgba(192, 88, 0, 0.46);
     }
     .status-note {
       margin-top: 16px;
@@ -194,7 +194,7 @@
     </div>
 
     <h1 id="titleText">Preparing Your Download...</h1>
-    <div class="pkg-badge" id="pkgBadge">Pulse Music v4.1.4</div>
+    <div class="pkg-badge" id="pkgBadge">Pulse Music v4.2.15</div>
 
     <p class="desc" id="statusDesc">
       Your high-fidelity music streaming app download is starting automatically in seconds.
@@ -228,7 +228,7 @@
   </div>
 
   <script>
-    const VERSION = "4.1.4";
+    let VERSION = "4.2.15";
     const GITHUB_REPO = "muthumanikandanb2005-ux/PulseMusic";
     
     // Package mapping
@@ -269,11 +269,25 @@
     const pkgKey = (urlParams.get("pkg") || "universal").toLowerCase();
     const pkgInfo = PACKAGE_MAP[pkgKey] || PACKAGE_MAP["universal"];
 
-    const downloadUrl = `https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${pkgInfo.file}`;
-
+    let downloadUrl = `https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${pkgInfo.file}`;
     document.getElementById("pkgBadge").textContent = `${pkgInfo.name} · v${VERSION}`;
     document.getElementById("statusDesc").textContent = pkgInfo.desc;
     document.getElementById("directDownloadBtn").href = downloadUrl;
+
+    async function syncLatestVersion() {
+      try {
+        const vRes = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/version.json`, { signal: AbortSignal.timeout(1500) });
+        if (vRes.ok) {
+          const vData = await vRes.json();
+          if (vData && vData.version) {
+            VERSION = vData.version;
+            downloadUrl = `https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${pkgInfo.file}`;
+            document.getElementById("pkgBadge").textContent = `${pkgInfo.name} · v${VERSION}`;
+            document.getElementById("directDownloadBtn").href = downloadUrl;
+          }
+        }
+      } catch {}
+    }
 
     let selectedAge = "18-24";
     const ageBtns = document.querySelectorAll(".age-chip");
@@ -290,34 +304,35 @@
       document.getElementById("progressFill").style.width = "100%";
     }, 100);
 
-    // Fetch GeoIP and Record Telemetry
+    // Fetch GeoIP (never invent placeholder country/region/city; let edge/server fill if unavailable) and Record Telemetry
     async function trackAndRedirect() {
+      await syncLatestVersion();
       let geoData = {
-        country: "India",
-        countryCode: "IN",
-        region: "Tamil Nadu",
-        city: "Chennai",
+        country: "",
+        countryCode: "",
+        region: "",
+        city: "",
         postal: "",
-        org: "",
-        ip: ""
+        org: ""
       };
 
       try {
-        const res = await fetch("https://ipapi.co/json/", { signal: AbortSignal.timeout(2000) });
+        const res = await fetch("https://ipwho.is/", { signal: AbortSignal.timeout(2000) });
         if (res.ok) {
           const d = await res.json();
-          geoData = {
-            country: d.country_name || "India",
-            countryCode: d.country_code || "IN",
-            region: d.region || "Tamil Nadu",
-            city: d.city || "Chennai",
-            postal: d.postal || "",
-            org: d.org || "",
-            ip: d.ip || ""
-          };
+          if (d && d.success !== false) {
+            geoData = {
+              country: d.country || "",
+              countryCode: d.country_code || "",
+              region: d.region || "",
+              city: d.city || "",
+              postal: d.postal || "",
+              org: (d.connection && (d.connection.isp || d.connection.org)) || ""
+            };
+          }
         }
       } catch (e) {
-        console.warn("Geo lookup fallback to server headers");
+        console.warn("Client GeoIP lookup skipped, server edge headers will resolve");
       }
 
       // Detect OS & Device
@@ -329,26 +344,36 @@
       else if (userAgent.includes("iPhone") || userAgent.includes("iPad")) detectedDevice = "iOS";
 
       // Send telemetry ping to private tracking function
+      const payload = JSON.stringify({
+        type: "download",
+        package: pkgInfo.name,
+        country: geoData.country,
+        countryCode: geoData.countryCode,
+        region: geoData.region,
+        city: geoData.city,
+        postal: geoData.postal,
+        org: geoData.org,
+        device: detectedDevice,
+        ageGroup: selectedAge,
+        source: urlParams.get("source") || "web_download_router"
+      });
       try {
-        await fetch("/.netlify/functions/track", {
+        let pingRes = await fetch("/api/track", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            package: pkgInfo.name,
-            country: geoData.country,
-            countryCode: geoData.countryCode,
-            region: geoData.region,
-            city: geoData.city,
-            postal: geoData.postal,
-            org: geoData.org,
-            device: detectedDevice,
-            ageGroup: selectedAge,
-            source: urlParams.get("source") || "web_download_router"
-          }),
+          body: payload,
           signal: AbortSignal.timeout(2000)
         });
+        if (!pingRes.ok) {
+          await fetch("/.netlify/functions/track", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            signal: AbortSignal.timeout(2000)
+          });
+        }
       } catch (err) {
-        console.error("Telemetry ping recorded:", err);
+        console.error("Telemetry ping failed:", err);
       }
 
       // Auto trigger download

@@ -1,109 +1,1429 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulse Music - Official F-Droid Repository</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Pulse Music (PulseMusic) | Ad-Free Music Streaming &amp; High-Quality Audio Player</title>
+  <meta name="description" content="Discover Pulse Music (PulseMusic), an ad-free music streaming player and web app with high-quality audio, mood discovery, synced lyrics, an equalizer, and local music support.">
+  <meta name="keywords" content="pulsemusic, pulse music, pulse music apk, pulse web player, pulse music player, pulsemusic online, pulse music github, free music streaming, open source music player, ad-free youtube music, flac lossless player, muthumanikandan">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://pulsemusic-landing.vercel.app/">
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="pulsemusic-google-search-console-verification">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pulse Music (PulseMusic)">
+  <meta property="og:title" content="Pulse Music (PulseMusic) | Ad-Free Music Streaming &amp; High-Quality Audio">
+  <meta property="og:description" content="Discover high-quality, ad-free listening with mood discovery, rich synced lyrics, an equalizer, and local music support.">
+  <meta property="og:url" content="https://pulsemusic-landing.vercel.app/">
+  <meta property="og:image" content="https://pulsemusic-landing.vercel.app/assets/pulse-app-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulse Music (PulseMusic) - Free Music Streaming">
+  <meta name="twitter:description" content="Discover high-quality, ad-free listening with mood discovery, rich synced lyrics, an equalizer, and local music support.">
+  <meta name="twitter:image" content="https://pulsemusic-landing.vercel.app/assets/pulse-app-1.png">
+
+  <!-- Schema.org JSON-LD Structured Data for Google Search Console & SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pulse Music",
+    "alternateName": ["PulseMusic", "pulsemusic", "Pulse Music Player", "Pulse Music App"],
+    "url": "https://pulsemusic-landing.vercel.app/",
+    "description": "Pulse Music (PulseMusic) is a free, open-source, ad-free music streaming app and high-fidelity audio player for Android, Windows, Mac, and Web.",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Android, Windows, macOS, Linux, Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Muthumanikandan B"
+    },
+    "softwareVersion": "4.2.15",
+    "downloadUrl": "https://github.com/muthumanikandanb2005-ux/PulseMusic/releases/tag/v4.2.15"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/pulse-icon.svg">
   <style>
+    :root {
+      color-scheme: dark;
+      --md-sys-color-primary: #c05800;
+      --md-sys-color-on-primary: #28000b;
+      --md-sys-color-secondary: #fdfbd4;
+      --md-sys-color-tertiary: #f4d66b;
+      --md-sys-color-surface: #09090b;
+      --md-sys-color-surface-container: #1c1218;
+      --md-sys-color-surface-high: #281b23;
+      --md-sys-color-on-surface: #f8eff3;
+      --md-sys-color-on-surface-variant: #c9b7c0;
+      --md-sys-color-outline: #66545d;
+      --md-sys-color-green: #c3ed8a;
+      --page: #09090b;
+      --ink: #f8eff3;
+      --muted: #c9b7c0;
+      --line: rgba(255, 239, 246, .13);
+      --radius-card: 2rem;
+      --radius-expressive: 2.5rem 2.5rem 2.5rem .75rem;
+      --content: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 118px; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #0c0a1d;
-      color: #f1f1f6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
       margin: 0;
-      padding: 20px;
-      box-sizing: border-box;
-      text-align: center;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .card {
-      background: #19153a;
-      border: 1px solid #322b68;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 540px;
-      width: 100%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .skip-link { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 12px 18px; border-radius: 999px; background: var(--md-sys-color-primary); color: #19060c; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--md-sys-color-secondary); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--md-sys-color-primary); box-shadow: 0 0 18px rgba(192,88,0,.7); }
+    .section-kicker { color: var(--md-sys-color-secondary); font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .section-title { max-width: 760px; margin: 14px 0 0; font-size: clamp(2.5rem, 5vw, 4.55rem); line-height: .98; letter-spacing: -.065em; font-weight: 750; }
+    .section-title em { color: var(--md-sys-color-primary); font-style: normal; }
+    .section-copy { max-width: 560px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: rgba(16,10,14,.86); backdrop-filter: blur(18px); }
+    .page-progress { position: absolute; z-index: 2; bottom: 0; left: 0; width: 100%; height: 2px; background: rgba(255,255,255,.06); }
+    .page-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg,var(--md-sys-color-primary),var(--md-sys-color-tertiary)); box-shadow: 0 0 14px rgba(192,88,0,.7); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; font-size: .95rem; letter-spacing: -.03em; }
+    .brand-mark { position: relative; display: block; flex: 0 0 auto; width: 38px; height: 38px; overflow: hidden; border-radius: 12px; background: #18110b; box-shadow: 0 6px 24px rgba(192,88,0,.18); }
+    .brand-mark img { position: absolute; left: -50%; top: -19.57%; width: 204.35%; height: 134.78%; max-width: none; object-fit: fill; }
+    .brand-word { letter-spacing: .04em; }
+    .brand-word span { color: var(--md-sys-color-primary); }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); color: var(--muted); font-size: .9rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; font-size: .84rem; font-weight: 700; transition: border-color .2s, background .2s; }
+    .nav-cta:hover { border-color: var(--md-sys-color-secondary); background: rgba(253,251,212,.08); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+    .live-strip { min-height: 30px; display: flex; align-items: center; gap: 13px; border-top: 1px solid rgba(255,255,255,.055); color: #95828b; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .59rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+    .live-strip time { min-width: 95px; color: #f2e5eb; font-size: .66rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
+    .live-separator { color: #4b3a42; }
+    .live-signal { display: inline-flex; align-items: center; gap: 7px; color: var(--md-sys-color-secondary); }
+    .live-signal i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--md-sys-color-primary); box-shadow: 0 0 12px var(--md-sys-color-primary); animation: led-breathe 1.8s ease-in-out infinite; }
+    .live-meta { margin-left: auto; color: #75636d; }
+
+    .hero { position: relative; min-height: 685px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; padding-block: 64px 74px; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 460px; height: 460px; right: 8%; top: 85px; border-radius: 50%; background: radial-gradient(circle, rgba(221,44,89,.22), rgba(221,44,89,0) 68%); filter: blur(7px); }
+    .hero::after { content: "PULSE"; position: absolute; z-index: -1; top: 15%; right: 2%; color: rgba(255,255,255,.025); font-size: clamp(10rem, 23vw, 22rem); font-weight: 900; letter-spacing: -.12em; line-height: .8; white-space: nowrap; pointer-events: none; animation: watermark-drift 18s ease-in-out infinite alternate; }
+    .hero-copy { padding-block: 20px; }
+    .hero h1 { max-width: 710px; margin: 29px 0 22px; font-size: clamp(3.55rem, 7.7vw, 6.7rem); line-height: .91; letter-spacing: -.085em; font-weight: 780; }
+    .hero h1 .accent { color: var(--md-sys-color-primary); }
+    .hero-intro { max-width: 505px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.72; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+    .button-primary { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 0 24px; border: 0; border-radius: 17px 17px 17px 7px; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font-size: .93rem; font-weight: 800; box-shadow: 0 10px 30px rgba(192,88,0,.18); transition: transform .22s, box-shadow .22s, filter .22s; }
+    .button-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 38px rgba(192,88,0,.28); filter: saturate(1.12); }
+    .button-primary svg { width: 17px; height: 17px; }
+    .button-quiet { min-height: 54px; display: inline-flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .button-quiet:hover { color: var(--ink); }
+    .credit { display: flex; align-items: center; gap: 8px; margin-top: 27px; color: #a996a0; font-size: .78rem; }
+    .credit strong { color: var(--ink); font-weight: 700; }
+
+    .hero-art { position: relative; min-height: 545px; display: grid; place-items: center; isolation: isolate; }
+    .orbit { position: absolute; width: 445px; height: 445px; border: 1px solid rgba(253,251,212,.15); border-radius: 43% 57% 54% 46% / 51% 42% 58% 49%; transform: rotate(-14deg); animation: orbit 24s linear infinite; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; }
+    .orbit::before { width: 11px; height: 11px; top: 28px; left: 93px; background: var(--md-sys-color-tertiary); box-shadow: 0 0 24px var(--md-sys-color-tertiary); }
+    .orbit::after { width: 7px; height: 7px; bottom: 58px; right: 16px; background: var(--md-sys-color-secondary); }
+    .art-glow { position: absolute; width: 350px; height: 390px; border-radius: 49% 51% 45% 55% / 50% 42% 58% 50%; background: linear-gradient(145deg, rgba(192,88,0,.4), rgba(120,35,119,.38) 48%, rgba(243,214,107,.2)); filter: blur(2px); transform: rotate(13deg); }
+    .glass-sculpture { position: absolute; z-index: 1; left: 50%; top: 50%; width: 430px; height: 350px; translate: calc(-50% + var(--glass-x,0px)) calc(-50% + var(--glass-y,0px)); transform-style: preserve-3d; perspective: 900px; pointer-events: none; filter: drop-shadow(0 25px 42px rgba(29,68,255,.18)); animation: glass-float 9s ease-in-out infinite; }
+    .glass-loop { position: absolute; display: block; border: 18px solid transparent; border-radius: 50%; background: linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.015) 42%,rgba(67,52,255,.12)) padding-box, conic-gradient(from 205deg,rgba(42,69,255,.16),rgba(70,212,255,.85),rgba(255,255,255,.7),rgba(255,80,158,.62),rgba(255,167,82,.82),rgba(99,104,255,.8),rgba(36,50,194,.18)) border-box; box-shadow: inset 0 0 14px rgba(255,255,255,.2), inset 0 0 28px rgba(86,151,255,.2), 0 0 18px rgba(71,155,255,.3); backdrop-filter: blur(2px) saturate(1.6); }
+    .glass-loop::after { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(255,255,255,.3); border-radius: inherit; opacity: .58; mask-image: linear-gradient(120deg,black,transparent 48%,black); }
+    .glass-loop.loop-one { left: 1%; top: 13%; width: 98%; height: 72%; animation: glass-loop-one 17s ease-in-out infinite alternate; }
+    .glass-loop.loop-two { left: 11%; top: 4%; width: 78%; height: 92%; border-width: 15px; background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.01) 52%,rgba(83,42,255,.1)) padding-box, conic-gradient(from 28deg,rgba(253,119,184,.18),rgba(124,107,255,.8),rgba(92,221,255,.68),rgba(255,255,255,.66),rgba(88,107,255,.72),rgba(239,93,180,.55),rgba(253,119,184,.18)) border-box; animation: glass-loop-two 21s ease-in-out infinite alternate; }
+    .glass-loop.loop-three { left: 7%; top: 25%; width: 90%; height: 52%; border-width: 12px; background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.01) 52%,rgba(49,94,255,.1)) padding-box, conic-gradient(from 320deg,rgba(255,255,255,.1),rgba(60,194,255,.74),rgba(255,255,255,.52),rgba(251,155,88,.68),rgba(132,94,255,.72),rgba(255,255,255,.1)) border-box; animation: glass-loop-three 15s ease-in-out infinite alternate; }
+    .sound-disc { position: absolute; top: 24px; right: -1px; width: 126px; height: 126px; display: grid; place-items: center; border-radius: 50%; background: var(--md-sys-color-tertiary); color: #211807; transform: rotate(11deg); box-shadow: 0 12px 40px rgba(244,214,107,.15); }
+    .sound-disc span { width: 83px; text-align: center; font-size: .64rem; line-height: 1.4; font-weight: 900; letter-spacing: .12em; }
+    .float-tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),rgba(37,24,32,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.17),0 18px 38px rgba(0,0,0,.26); backdrop-filter: blur(22px) saturate(1.35); }
+    .float-tag .tag-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px; background: rgba(192,88,0,.16); color: var(--md-sys-color-secondary); }
+    .float-tag small { display: block; margin-bottom: 3px; color: #a996a0; font-size: .58rem; font-weight: 800; letter-spacing: .11em; }
+    .float-tag strong { display: block; font-size: .79rem; }
+    .tag-top { top: 114px; left: 4px; transform: rotate(-4deg); }
+    .tag-bottom { bottom: 92px; right: -6px; transform: rotate(3deg); }
+
+    .phone { position: relative; z-index: 2; width: 260px; padding: 9px; border: 1px solid rgba(255,255,255,.42); border-radius: 39px; background: #241821; box-shadow: 0 30px 80px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.08); transform: rotate(4deg); }
+    .phone-screen { position: relative; min-height: 510px; overflow: hidden; border-radius: 31px; padding: 17px 15px 14px; background: #fff7f8; color: #291921; }
+    .phone-status { display: flex; align-items: center; justify-content: space-between; padding: 1px 3px 15px; color: #493641; font-size: .57rem; font-weight: 800; }
+    .status-icons { display: flex; align-items: center; gap: 4px; }
+    .status-icons span { width: 12px; height: 6px; border: 1px solid #493641; border-radius: 2px; }
+    .phone-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
+    .phone-brand { display: flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 900; letter-spacing: -.03em; }
+    .mini-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #ec4165; color: white; font-size: .63rem; }
+    .avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f4d66b; color: #302413; font-size: .72rem; font-weight: 900; }
+    .phone-greeting { margin: 8px 0 13px; font-size: 1.52rem; line-height: 1.02; letter-spacing: -.06em; font-weight: 850; }
+    .phone-sub { margin: 0 0 13px; color: #8b7480; font-size: .64rem; }
+    .searchbar { display: flex; align-items: center; gap: 7px; min-height: 37px; padding: 0 10px; border: 1px solid #f0e2e7; border-radius: 13px; background: white; color: #977f8b; font-size: .63rem; }
+    .mood-label { margin: 18px 0 9px; font-size: .73rem; font-weight: 850; }
+    .mood-chips { display: flex; gap: 6px; }
+    .mood-chip { padding: 7px 10px; border-radius: 999px; background: #f9e7ec; color: #7f4759; font-size: .58rem; font-weight: 800; }
+    .mood-chip:first-child { background: #f04468; color: white; }
+    .phone-featured { position: relative; height: 150px; overflow: hidden; margin-top: 16px; padding: 13px; border-radius: 21px 21px 21px 6px; background: linear-gradient(145deg, #3d1239, #bd2e63 60%, #f18863); color: white; }
+    .phone-featured::before { content: ""; position: absolute; width: 125px; height: 125px; top: 11px; right: -10px; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; box-shadow: 0 0 0 14px rgba(255,255,255,.08), 0 0 0 29px rgba(255,255,255,.05); }
+    .phone-featured::after { content: ""; position: absolute; width: 46px; height: 46px; top: 48px; right: 31px; border-radius: 50%; background: #f8d55f; box-shadow: 0 0 36px rgba(255,217,94,.4); }
+    .feature-overline { position: relative; z-index: 1; font-size: .55rem; font-weight: 800; letter-spacing: .14em; opacity: .83; }
+    .phone-featured strong { position: absolute; z-index: 1; left: 13px; bottom: 13px; max-width: 135px; font-size: 1.04rem; line-height: 1.02; letter-spacing: -.04em; }
+    .phone-featured strong span { display: block; margin-top: 5px; font-size: .58rem; letter-spacing: 0; font-weight: 500; opacity: .85; }
+    .phone-row-title { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 9px; font-size: .73rem; font-weight: 850; }
+    .phone-row-title small { color: #e34064; font-size: .58rem; }
+    .mini-albums { display: flex; gap: 9px; }
+    .mini-album { width: 63px; }
+    .album-art { position: relative; height: 63px; overflow: hidden; display: grid; place-items: center; border-radius: 14px; }
+    .album-art::before, .album-art::after { content: ""; position: absolute; border-radius: 50%; }
+    .album-art.art-one { background: linear-gradient(145deg,#f4c56b,#e46d5e 54%,#62305c); }
+    .album-art.art-one::before { width: 48px; height: 48px; right: -7px; top: -8px; border: 1px solid rgba(255,255,255,.65); box-shadow: 0 0 0 8px rgba(255,255,255,.11),0 0 0 17px rgba(255,255,255,.08); }
+    .album-art.art-two { background: linear-gradient(140deg,#a9b8ec,#6264a5 58%,#332b65); }
+    .album-art.art-two::before { width: 40px; height: 40px; left: -5px; bottom: -8px; background: rgba(255,255,255,.22); box-shadow: 23px -21px 0 rgba(248,208,116,.78); }
+    .album-art.art-three { background: linear-gradient(145deg,#79b7a2,#36785f 55%,#174b50); }
+    .album-art.art-three::before { width: 40px; height: 40px; right: 4px; top: 7px; background: #b7d794; clip-path: polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%); }
+    .album-name { display: block; overflow: hidden; margin-top: 6px; font-size: .56rem; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+    .album-artist { display: block; margin-top: 2px; color: #8b7480; font-size: .49rem; }
+    .mini-player { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid rgba(69,34,50,.08); border-radius: 15px; background: rgba(255,255,255,.94); box-shadow: 0 5px 17px rgba(75,38,56,.12); }
+    .mini-cover { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; background: linear-gradient(135deg,#ef8e67,#cc3e65 52%,#4d225a); }
+    .mini-track { min-width: 0; flex: 1; }
+    .mini-track b { display: block; overflow: hidden; font-size: .61rem; white-space: nowrap; text-overflow: ellipsis; }
+    .mini-track small { color: #8b7480; font-size: .52rem; }
+    .mini-play { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #f04468; color: white; cursor: pointer; }
+    .mini-play svg { width: 12px; height: 12px; }
+
+    .ticker { overflow: hidden; padding: 17px 0; border-block: 1px solid var(--line); background: #171016; }
+    .ticker-line { display: flex; align-items: center; width: max-content; gap: clamp(28px, 5vw, 70px); color: #d4c3cb; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; animation: ticker-scroll 32s linear infinite; }
+    .ticker:hover .ticker-line { animation-play-state: paused; }
+    .ticker-line span { display: inline-flex; align-items: center; gap: 12px; }
+    .ticker-line span::before { content: "✳"; color: var(--md-sys-color-primary); font-size: 1rem; }
+
+    .features { padding-block: 112px 118px; }
+    .features-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 42px; }
+    .features-head .section-copy { max-width: 370px; margin: 0 0 5px; }
+    .feature-grid { display: grid; grid-template-columns: 1.22fr .9fr .9fr; grid-template-rows: 220px 220px; gap: 18px; }
+    .feature-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-card); background: var(--md-sys-color-surface-container); }
+    .feature-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; }
+    .feature-card p { max-width: 300px; margin: 10px 0 0; color: #c4b2bb; font-size: .87rem; line-height: 1.55; }
+    .feature-card .feature-number { display: block; margin-bottom: 15px; color: var(--md-sys-color-secondary); font-size: .63rem; font-weight: 850; letter-spacing: .15em; }
+    .feature-card-main { grid-row: span 2; padding: 30px; background: linear-gradient(145deg,#371a2b,#21151e 56%,#131016); }
+    .feature-card-main h3 { max-width: 320px; font-size: 2.1rem; line-height: 1.03; }
+    .feature-card-main p { max-width: 300px; }
+    .feature-card-main .feature-art { position: absolute; left: 10%; right: 10%; bottom: 20px; height: 185px; border-radius: 43% 57% 47% 53% / 56% 46% 54% 44%; background: radial-gradient(circle at 63% 42%,#ffe08a 0 10%, transparent 10.5%), radial-gradient(circle at 62% 43%,rgba(255,190,105,.35) 0 22%,transparent 23%), linear-gradient(135deg,#662255,#d6486e 54%,#f19863); transform: rotate(-5deg); }
+    .feature-card-main .feature-art::before { content: ""; position: absolute; inset: 24px 32px; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; box-shadow: 0 0 0 18px rgba(255,255,255,.07), 0 0 0 36px rgba(255,255,255,.05); }
+    .feature-card-main .feature-art::after { content: "PULSE / FEEL EVERY BEAT"; position: absolute; right: 17px; bottom: 15px; color: rgba(255,255,255,.85); font-size: .6rem; font-weight: 900; letter-spacing: .18em; }
+    .feature-card-small { padding: 25px; }
+    .feature-card-small:nth-child(2) { background: #1f192a; }
+    .feature-card-small:nth-child(3) { background: #21151c; }
+    .feature-card-small:nth-child(4) { background: #171d1b; }
+    .feature-card-small:nth-child(5) { background: #241c15; }
+    .feature-icon { position: absolute; right: 22px; bottom: 20px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 19px 19px 19px 7px; background: rgba(255,255,255,.08); color: var(--md-sys-color-secondary); }
+    .feature-card-small:nth-child(3) .feature-icon { color: var(--md-sys-color-tertiary); }
+    .feature-card-small:nth-child(4) .feature-icon { color: var(--md-sys-color-green); }
+    .feature-card-small:nth-child(5) .feature-icon { color: #ffb27e; }
+    .feature-icon svg { width: 25px; height: 25px; }
+
+    .screens-section { padding-block: 98px 112px; background: #f6e9ed; color: #281821; }
+    .screens-section .section-kicker { color: #a02f52; }
+    .screens-section .section-title em { color: #dd355e; }
+    .screens-section .section-copy { color: #715c67; }
+    .screens-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 48px; }
+    .screen-deck { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 20px; }
+    .screen-card { min-width: 0; }
+    .screen-card:nth-child(2) { margin-top: 52px; }
+    .screen-card:nth-child(3) { margin-top: 104px; }
+    .screen-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .screen-label strong { font-size: .91rem; }
+    .screen-label span { color: #907b85; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .device { max-width: 340px; margin-inline: auto; padding: 9px; border: 1px solid rgba(58,27,42,.35); border-radius: 35px; background: #311e2a; box-shadow: 0 25px 50px rgba(56,27,42,.18); }
+    .device-screen { position: relative; height: 500px; overflow: hidden; padding: 19px 15px 14px; border-radius: 27px; background: #fff8fa; }
+    .device-screen .phone-status { padding-bottom: 19px; }
+    .appbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .appbar b { font-size: .86rem; letter-spacing: -.03em; }
+    .appbar .round-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #f5e5eb; color: #a33554; font-size: .75rem; }
+    .search-screen-title { margin: 12px 0 5px; font-size: 1.66rem; line-height: .98; letter-spacing: -.06em; }
+    .screen-hint { margin: 0 0 15px; color: #907b85; font-size: .68rem; }
+    .search-field { display: flex; align-items: center; gap: 8px; height: 39px; padding: 0 11px; border: 1px solid #eadde2; border-radius: 13px; background: white; color: #907b85; font-size: .64rem; }
+    .genre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 15px; }
+    .genre-tile { position: relative; height: 94px; overflow: hidden; display: flex; align-items: end; padding: 11px; border-radius: 14px 14px 14px 5px; color: white; font-size: .77rem; font-weight: 900; }
+    .genre-tile::after { content: ""; position: absolute; width: 72px; height: 72px; top: -20px; right: -11px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; box-shadow: 0 0 0 9px rgba(255,255,255,.1),0 0 0 18px rgba(255,255,255,.07); }
+    .genre-tile:nth-child(1) { background: linear-gradient(135deg,#ec4566,#8a2758); }
+    .genre-tile:nth-child(2) { background: linear-gradient(135deg,#806fbb,#423d7c); }
+    .genre-tile:nth-child(3) { background: linear-gradient(135deg,#41a18d,#246b62); }
+    .genre-tile:nth-child(4) { background: linear-gradient(135deg,#f3ab62,#ad5b56); }
+    .recent-title { margin: 18px 0 9px; font-size: .79rem; font-weight: 900; }
+    .track-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+    .track-cover { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px; background: linear-gradient(145deg,#eb9a67,#c74e73 60%,#5c315c); }
+    .track-cover.blue { background: linear-gradient(145deg,#c0b8f3,#7776ba 60%,#423c75); }
+    .track-cover.green { background: linear-gradient(145deg,#b1c791,#559883 60%,#376354); }
+    .track-meta { flex: 1; min-width: 0; }
+    .track-meta b { display: block; font-size: .65rem; }
+    .track-meta small { color: #907b85; font-size: .56rem; }
+    .track-more { color: #907b85; letter-spacing: .1em; }
+
+    .now-art { position: relative; height: 245px; margin: 5px 8px 20px; overflow: hidden; display: grid; place-items: center; border-radius: 25px 25px 25px 7px; background: linear-gradient(145deg,#49204e,#c34269 54%,#f2a76c); box-shadow: 0 14px 30px rgba(117,50,80,.23); }
+    .now-art::before { content: ""; width: 145px; height: 145px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; box-shadow: 0 0 0 19px rgba(255,255,255,.1),0 0 0 40px rgba(255,255,255,.07); }
+    .now-art::after { content: "✳"; position: absolute; color: #f6dc77; font-size: 5.5rem; text-shadow: 0 3px 30px rgba(255,220,112,.45); }
+    .now-song { display: flex; justify-content: space-between; align-items: center; margin: 0 8px 18px; }
+    .now-song b { display: block; font-size: 1.1rem; letter-spacing: -.04em; }
+    .now-song small { display: block; margin-top: 3px; color: #907b85; font-size: .68rem; }
+    .heart { color: #e84c6c; font-size: 1.2rem; }
+    .wave { height: 35px; display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 9px; }
+    .wave i { width: 3px; border-radius: 5px; background: #d84a6b; opacity: .85; animation: pulse-bars .8s ease-in-out infinite alternate; }
+    .wave i:nth-child(1), .wave i:nth-child(9) { height: 10px; animation-delay: .12s; }
+    .wave i:nth-child(2), .wave i:nth-child(8) { height: 19px; animation-delay: .28s; }
+    .wave i:nth-child(3), .wave i:nth-child(7) { height: 28px; animation-delay: .05s; }
+    .wave i:nth-child(4), .wave i:nth-child(6) { height: 16px; animation-delay: .4s; }
+    .wave i:nth-child(5) { height: 32px; animation-delay: .18s; }
+    .progress-line { height: 3px; border-radius: 5px; background: #eadde2; }
+    .progress-line span { display: block; width: 42%; height: 100%; border-radius: inherit; background: #df3e62; }
+    .times { display: flex; justify-content: space-between; margin-top: 6px; color: #907b85; font-size: .55rem; }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 14px; color: #533e49; font-size: .85rem; }
+    .controls .big-play { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #e84366; color: white; font-size: 1rem; box-shadow: 0 8px 18px rgba(232,67,102,.25); }
+    .controls .side { font-size: 1rem; }
+
+    .library-top { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 17px; }
+    .library-top h3 { margin: 0; font-size: 1.4rem; letter-spacing: -.06em; }
+    .filter-tabs { display: flex; gap: 7px; margin-bottom: 14px; }
+    .filter-tabs span { padding: 7px 10px; border-radius: 999px; background: #f5e5eb; color: #795a68; font-size: .58rem; font-weight: 800; }
+    .filter-tabs span:first-child { background: #e94365; color: white; }
+    .library-feature { height: 121px; position: relative; overflow: hidden; display: flex; align-items: end; padding: 13px; border-radius: 18px 18px 18px 6px; background: linear-gradient(130deg,#384b44,#69987c 58%,#c6cc8a); color: white; }
+    .library-feature::after { content: ""; position: absolute; right: -6px; top: -23px; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; box-shadow: 0 0 0 14px rgba(255,255,255,.11),0 0 0 27px rgba(255,255,255,.08); }
+    .library-feature b { position: relative; z-index: 1; font-size: .9rem; }
+    .collection-heading { display: flex; align-items: center; justify-content: space-between; margin: 17px 0 7px; font-size: .78rem; font-weight: 900; }
+    .collection { display: flex; align-items: center; gap: 9px; padding-block: 6px; }
+    .collection-cover { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px; background: linear-gradient(145deg,#efb96a,#e36b61 55%,#663456); }
+    .collection-cover.purple { background: linear-gradient(145deg,#bdb4eb,#7860a7 55%,#45375c); }
+    .collection-cover.gold { background: linear-gradient(145deg,#f5d87c,#cc8c46 55%,#755045); }
+    .collection b { display: block; font-size: .65rem; }
+    .collection small { color: #907b85; font-size: .56rem; }
+    .bottom-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-around; padding: 11px 8px 14px; border-top: 1px solid #f0e4e8; background: rgba(255,248,250,.96); color: #8c737f; font-size: .5rem; font-weight: 750; }
+    .bottom-nav span { display: grid; justify-items: center; gap: 3px; }
+    .bottom-nav span:first-child { color: #e14164; }
+    .bottom-nav i { font-size: .86rem; font-style: normal; }
+
+    .download { padding-block: 112px; }
+    .download-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: clamp(32px, 6vw, 76px); border: 1px solid rgba(255,255,255,.34); border-radius: 42px 42px 42px 12px; background: linear-gradient(120deg,rgba(217,52,91,.96),rgba(243,86,115,.9) 48%,rgba(232,120,105,.92)); color: #28000b; box-shadow: inset 0 1px 0 rgba(255,255,255,.34),0 25px 55px rgba(112,18,45,.18); backdrop-filter: blur(24px) saturate(1.35); }
+    .download-panel::before, .download-panel::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; pointer-events: none; }
+    .download-panel::before { width: 340px; height: 340px; right: 50px; top: -185px; box-shadow: 0 0 0 22px rgba(255,255,255,.09),0 0 0 45px rgba(255,255,255,.06); animation: halo-drift 18s ease-in-out infinite alternate; }
+    .download-panel::after { width: 155px; height: 155px; right: 190px; bottom: -115px; box-shadow: 0 0 0 17px rgba(255,255,255,.1); animation: halo-drift 13s ease-in-out infinite alternate-reverse; }
+    .download-copy { position: relative; z-index: 1; }
+    .download-copy .section-kicker { color: rgba(40,0,11,.7); }
+    .download-head { display: flex; align-items: center; gap: 21px; }
+    .download-logo { position: relative; display: block; width: 76px; height: 76px; flex: 0 0 auto; overflow: hidden; border-radius: 22px; background: #18110b; box-shadow: 0 14px 28px rgba(49,0,12,.2); }
+    .download-logo img { position: absolute; left: -50%; top: -19.57%; width: 204.35%; height: 134.78%; max-width: none; object-fit: fill; }
+    .download-headings { min-width: 0; }
+    .download-copy h2 { max-width: 650px; margin: 8px 0 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: .95; letter-spacing: -.075em; }
+    .download-copy p { max-width: 500px; margin: 20px 0 0; color: rgba(40,0,11,.74); line-height: 1.6; }
+    .download-panel .button-primary { background: #160a10; color: white; box-shadow: 0 10px 24px rgba(46,0,15,.19); white-space: nowrap; }
+    .download-panel .button-primary:hover { box-shadow: 0 16px 34px rgba(46,0,15,.27); }
+    .download-actions { position: relative; z-index: 1; display: flex; width: min(100%,320px); flex-direction: column; align-items: flex-start; gap: 12px; }
+    .apk-downloads { display: grid; width: 100%; gap: 9px; }
+    .apk-download-link { width: 100%; min-height: 62px; justify-content: space-between; padding: 10px 16px; text-align: left; }
+    .apk-download-link > span:first-child { display: grid; gap: 3px; white-space: normal; }
+    .apk-download-link small { font-size: .64rem; font-weight: 650; opacity: .72; }
+    .download-panel .apk-download-universal { border: 1px solid rgba(40,0,11,.2); background: rgba(255,255,255,.44); color: #28000b; box-shadow: inset 0 1px 0 rgba(255,255,255,.52); }
+    .download-panel .apk-download-universal:hover { border-color: rgba(40,0,11,.35); background: rgba(255,255,255,.58); box-shadow: 0 12px 26px rgba(46,0,15,.12); }
+    .coming-soon { width: 100%; min-height: 50px; display: inline-flex; align-items: center; gap: 11px; padding: 0 16px; border: 1px solid rgba(40,0,11,.22); border-radius: 15px; background: linear-gradient(135deg,rgba(255,255,255,.27),rgba(255,255,255,.12)); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); color: #3a0714; font-size: .8rem; font-weight: 800; }
+    .coming-soon svg { width: 19px; height: 19px; opacity: .8; }
+    .coming-soon span { display: grid; gap: 2px; }
+    .coming-soon small { font-size: .59rem; font-weight: 850; letter-spacing: .12em; opacity: .68; text-transform: uppercase; }
+
+    .support { padding-block: 0 96px; }
+    .support-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 35px; padding: clamp(28px,5vw,56px); border: 1px solid rgba(255,255,255,.16); border-radius: 34px 34px 34px 10px; background: linear-gradient(120deg,rgba(53,31,49,.73),rgba(23,16,25,.74) 70%); box-shadow: inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.23); backdrop-filter: blur(24px) saturate(1.35); }
+    .support-panel::before { content: ""; position: absolute; top: -120px; right: 80px; width: 290px; height: 290px; border-radius: 50%; background: radial-gradient(circle,rgba(192,88,0,.22),transparent 67%); filter: blur(8px); }
+    .support-copy, .support-visual { position: relative; z-index: 1; }
+    .support-copy h2 { margin: 12px 0 12px; font-size: clamp(2.4rem,5vw,4rem); line-height: .98; letter-spacing: -.07em; }
+    .support-copy p { max-width: 610px; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+    .support-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 23px; }
+    .support-id-label { color: #ad98a3; font-size: .63rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .support-id code { padding: 9px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 11px; background: rgba(255,255,255,.055); color: #fff2f7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; font-weight: 700; }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 18px; }
+    .support-copy-button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid rgba(255,255,255,.17); border-radius: 15px; background: rgba(255,255,255,.06); color: #fff2f7; font-size: .84rem; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+    .support-copy-button:hover { transform: translateY(-2px); border-color: rgba(253,251,212,.4); background: rgba(255,255,255,.11); }
+    .support-status { min-height: 1em; margin-top: 10px !important; color: #eec5d2 !important; font-size: .72rem !important; }
+    .support-visual { width: 175px; height: 175px; display: grid; place-items: center; }
+    .support-orbit { position: absolute; inset: 8px; border: 1px solid rgba(253,251,212,.24); border-radius: 47% 53% 51% 49% / 45% 56% 44% 55%; animation: orbit 22s linear infinite; }
+    .support-orbit::before { content: ""; position: absolute; right: 11px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--md-sys-color-tertiary); box-shadow: 0 0 18px var(--md-sys-color-tertiary); }
+    .support-rupee { width: 92px; height: 92px; display: grid; place-items: center; border: 1px solid rgba(253,251,212,.25); border-radius: 30px 30px 30px 8px; background: linear-gradient(145deg,#c05800,#713600); color: #fdfbd4; font-size: 3.1rem; font-weight: 800; box-shadow: 0 14px 45px rgba(192,88,0,.23); animation: rupee-breathe 3s ease-in-out infinite; }
+    .contact { padding-block: 0 80px; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: 25px 29px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px 22px 22px 8px; background: linear-gradient(100deg,rgba(255,255,255,.07),rgba(255,255,255,.025)),rgba(25,18,26,.66); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(22px) saturate(1.3); }
+    .contact-copy { min-width: 0; }
+    .contact-copy h2 { margin: 7px 0 0; font-size: clamp(1.3rem,2.5vw,1.8rem); letter-spacing: -.045em; }
+    .contact-email { flex: 0 0 auto; color: var(--md-sys-color-secondary); font-size: .9rem; font-weight: 800; text-decoration: underline; text-decoration-color: rgba(253,251,212,.35); text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s; }
+    .contact-email:hover { color: white; text-decoration-color: white; }
+
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #a996a0; font-size: .77rem; }
+    .footer-left { display: flex; align-items: center; gap: 13px; }
+    .footer-left .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
+    .footer-inner strong { color: var(--ink); }
+    .footer-top { color: var(--muted); font-weight: 700; }
+    .footer-top:hover { color: var(--ink); }
+    .pointer-rig { position: fixed; z-index: 8; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s ease; mix-blend-mode: screen; }
+    .pointer-rig.is-visible { opacity: .32; }
+    .cursor-light { position: fixed; z-index: 7; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(540px circle at var(--light-x,-1000px) var(--light-y,-1000px),rgba(75,144,255,.16),rgba(224,73,174,.085) 27%,rgba(154,106,255,.045) 44%,transparent 72%); mix-blend-mode: screen; transition: opacity .28s ease; }
+    .cursor-light.is-visible { opacity: 1; }
+    .pointer-cross-x, .pointer-cross-y { position: absolute; background: rgba(255,240,247,.35); }
+    .pointer-cross-x { left: 0; top: var(--pointer-y, 0px); width: 100%; height: 1px; }
+    .pointer-cross-y { left: var(--pointer-x, 0px); top: 0; width: 1px; height: 100%; }
+    .pointer-dot { position: absolute; left: var(--pointer-x, 0px); top: var(--pointer-y, 0px); width: 28px; height: 28px; border: 1px solid rgba(255,240,247,.75); border-radius: 50%; transform: translate(-50%,-50%); box-shadow: 0 0 0 7px rgba(255,240,247,.04); }
+    .pointer-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #fff0f7; transform: translate(-50%,-50%); }
+    .pointer-readout { position: absolute; left: calc(var(--pointer-x, 0px) + 20px); top: calc(var(--pointer-y, 0px) + 18px); padding: 4px 7px; border: 1px solid rgba(255,240,247,.18); background: rgba(16,10,14,.8); color: #fff0f7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .54rem; letter-spacing: .08em; white-space: nowrap; }
+
+    /* Real Pulse Music capabilities and screenshots */
+    .legacy-section { display: none !important; }
+    .legacy-phone { display: none; }
+    .hero-phone { width: 260px; transform: rotate(4deg); animation: phone-float 6s ease-in-out infinite; }
+    .hero-phone .phone-screen { height: 510px; min-height: 0; padding: 0; background: #050505; }
+    .hero-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 31px; }
+    .hero-shot-label { position: absolute; z-index: 3; bottom: 23px; left: 50%; transform: translateX(-50%); padding: 8px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(21,14,19,.82); color: #f9eaf0; font-size: .63rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; backdrop-filter: blur(12px); }
+
+    .capabilities { padding-block: 112px 118px; }
+    .capabilities-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 40px; }
+    .capabilities-head .section-copy { max-width: 390px; margin: 0 0 5px; }
+    .capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .cap-card { position: relative; min-width: 0; overflow: hidden; padding: 25px 25px 23px; border: 1px solid rgba(255,255,255,.14); border-radius: 28px 28px 28px 10px; background: linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 44%),rgba(31,22,31,.64); box-shadow: inset 0 1px 0 rgba(255,255,255,.11),0 15px 36px rgba(0,0,0,.15); backdrop-filter: blur(20px) saturate(1.3); transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+    .cap-card::before { content: ""; position: absolute; top: -50px; right: -60px; width: 150px; height: 150px; border-radius: 50%; background: var(--cap-glow, rgba(192,88,0,.2)); filter: blur(42px); opacity: .5; transition: opacity .3s, transform .4s; }
+    .cap-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(125deg,rgba(255,255,255,.08),transparent 30% 72%,rgba(126,150,255,.035)); opacity: .7; }
+    .cap-card:hover { transform: translateY(-7px) rotate(-.35deg); border-color: rgba(253,251,212,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.17),0 24px 45px rgba(0,0,0,.3),0 0 28px rgba(116,109,255,.08); }
+    .cap-card:hover::before { opacity: .8; transform: scale(1.2); }
+    .cap-card:nth-child(3n+2) { --cap-glow: rgba(158,144,255,.23); }
+    .cap-card:nth-child(3n) { --cap-glow: rgba(195,237,138,.2); }
+    .cap-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
+    .cap-icon { flex: 0 0 auto; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px 16px 16px 6px; background: rgba(255,255,255,.055); color: var(--cap-icon, var(--md-sys-color-secondary)); }
+    .cap-icon svg { width: 21px; height: 21px; }
+    .cap-index { display: block; margin-bottom: 4px; color: #b99eaa; font-size: .6rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    .cap-card h3 { margin: 0; font-size: 1.16rem; letter-spacing: -.035em; }
+    .cap-items { position: relative; z-index: 1; display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+    .cap-items li { display: grid; grid-template-columns: 8px 1fr; align-items: start; gap: 10px; color: #cbbac2; font-size: .78rem; line-height: 1.48; }
+    .cap-items li::before { content: ""; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--cap-icon, var(--md-sys-color-primary)); box-shadow: 0 0 12px color-mix(in srgb, var(--cap-icon, var(--md-sys-color-primary)) 55%, transparent); }
+    .cap-items strong { display: block; margin-bottom: 2px; color: #fff4f8; font-size: .79rem; font-weight: 750; }
+    .cap-card .beta { display: inline-flex; vertical-align: 1px; margin-left: 5px; padding: 2px 6px; border-radius: 6px; background: rgba(244,214,107,.14); color: var(--md-sys-color-tertiary); font-size: .55rem; font-weight: 850; letter-spacing: .08em; }
+    .cap-items li { opacity: 0; transform: translateY(9px); }
+    .cap-items li:nth-child(1) { --option-order: 0; }
+    .cap-items li:nth-child(2) { --option-order: 1; }
+    .cap-items li:nth-child(3) { --option-order: 2; }
+    .cap-items li:nth-child(4) { --option-order: 3; }
+    .cap-items li:nth-child(5) { --option-order: 4; }
+    .cap-card.is-visible .cap-items li { animation: option-arrive .46s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--option-order,0) * 65ms + 80ms); }
+    .cap-card.is-visible .cap-icon { animation: icon-arrive .55s cubic-bezier(.2,.8,.2,1) both; }
+    .cap-note { position: relative; z-index: 1; display: flex; gap: 10px; align-items: flex-start; margin-top: 30px; padding: 15px 17px; border: 1px solid rgba(195,237,138,.18); border-radius: 16px; background: rgba(195,237,138,.055); color: #c7d9b2; font-size: .75rem; line-height: 1.5; }
+    .cap-note strong { color: #e2f4cc; }
+
+    .about-pulse { position: relative; overflow: hidden; padding-block: 108px; border-block: 1px solid rgba(255,255,255,.08); background: linear-gradient(115deg,#120d09,#1d140c 62%,#0d0a08); }
+    .about-layout { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 55px; }
+    .about-copy { position: relative; z-index: 1; }
+    .about-copy .section-title { margin-bottom: 22px; }
+    .about-copy .section-copy { max-width: 620px; margin: 0; }
+    .about-copy .section-copy + .section-copy { margin-top: 13px; }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .about-badge { padding: 9px 12px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; background: rgba(255,255,255,.035); color: #f0dce5; font-size: .67rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: transform .2s, background .2s, border-color .2s; }
+    .about-badge:hover { transform: translateY(-3px); border-color: rgba(253,251,212,.4); background: rgba(192,88,0,.1); }
+    .about-visual { position: relative; min-height: 360px; display: grid; place-items: center; isolation: isolate; }
+    .about-orbit { position: relative; width: 280px; height: 280px; display: grid; place-items: center; border: 1px solid rgba(253,251,212,.27); border-radius: 43% 57% 48% 52% / 53% 44% 56% 47%; animation: orbit 28s linear infinite; }
+    .about-orbit::before { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 20px rgba(255,255,255,.025),0 0 0 42px rgba(255,255,255,.02); }
+    .about-orbit::after { content: ""; position: absolute; top: 24px; right: 33px; width: 12px; height: 12px; border-radius: 50%; background: var(--md-sys-color-tertiary); box-shadow: 0 0 25px rgba(244,214,107,.8); }
+    .about-logo { position: relative; z-index: 1; display: block; width: 155px; height: 155px; overflow: hidden; border-radius: 42px; background: #18110b; box-shadow: 0 24px 70px rgba(0,0,0,.4), 0 0 48px rgba(192,88,0,.18); animation: logo-bob 5s ease-in-out infinite; }
+    .about-logo img { position: absolute; left: -50%; top: -19.57%; width: 204.35%; height: 134.78%; max-width: none; object-fit: fill; }
+    .about-wave { position: absolute; z-index: 2; bottom: 17px; display: flex; align-items: center; justify-content: center; gap: 6px; width: 230px; height: 48px; padding: 0 20px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; background: rgba(30,19,27,.74); backdrop-filter: blur(15px); }
+    .about-wave i { width: 3px; border-radius: 9px; background: linear-gradient(var(--md-sys-color-secondary),var(--md-sys-color-primary)); animation: signal-wave .8s ease-in-out infinite alternate; }
+    .about-wave i:nth-child(1), .about-wave i:nth-child(9) { height: 10px; animation-delay: .1s; }
+    .about-wave i:nth-child(2), .about-wave i:nth-child(8) { height: 17px; animation-delay: .35s; }
+    .about-wave i:nth-child(3), .about-wave i:nth-child(7) { height: 26px; animation-delay: .2s; }
+    .about-wave i:nth-child(4), .about-wave i:nth-child(6) { height: 15px; animation-delay: .45s; }
+    .about-wave i:nth-child(5) { height: 31px; animation-delay: .05s; }
+
+    .faq-section { position: relative; overflow: hidden; padding-block: 96px 104px; background: radial-gradient(ellipse at 84% 22%,rgba(113,54,0,.22),transparent 38%),radial-gradient(ellipse at 8% 82%,rgba(192,88,0,.1),transparent 38%),#0b0a09; }
+    .faq-layout { display: grid; grid-template-columns: .78fr 1.22fr; align-items: start; gap: clamp(35px,7vw,94px); }
+    .faq-heading { position: sticky; top: 112px; }
+    .faq-heading .section-title { margin-bottom: 17px; }
+    .faq-heading .section-copy { max-width: 390px; }
+    .faq-prompt { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; padding: 10px 13px; border: 1px solid rgba(253,251,212,.2); border-radius: 999px; background: rgba(255,255,255,.045); color: #f5dce5; font-size: .7rem; font-weight: 800; }
+    .faq-prompt::before { content: "?"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--md-sys-color-primary); color: #241118; font-size: .8rem; }
+    .faq-list { display: grid; gap: 11px; }
+    .faq-item { overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-radius: 19px; background: linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.035)); box-shadow: inset 0 1px 0 rgba(255,255,255,.045); backdrop-filter: blur(16px); transition: border-color .25s,background .25s,transform .25s,box-shadow .25s; }
+    .faq-item:hover { transform: translateY(-2px); border-color: rgba(253,251,212,.24); background: linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.045)); }
+    .faq-item[open] { border-color: rgba(253,251,212,.3); background: linear-gradient(135deg,rgba(253,251,212,.1),rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06),0 15px 38px rgba(0,0,0,.17); }
+    .faq-item summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px; padding: 19px 21px; color: #fff7fa; font-size: .96rem; font-weight: 760; letter-spacing: -.025em; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: ""; flex: 0 0 10px; width: 10px; height: 10px; border-right: 2px solid #c6b1bb; border-bottom: 2px solid #c6b1bb; transform: rotate(-45deg); transition: transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s; }
+    .faq-item[open] summary::after { border-color: var(--md-sys-color-primary); transform: rotate(45deg) translate(-2px,-2px); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: -4px; border-radius: 18px; }
+    .faq-answer-grid { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .36s cubic-bezier(.2,.8,.2,1); }
+    .faq-item[open] .faq-answer-grid { grid-template-rows: 1fr; }
+    .faq-answer-inner { min-height: 0; overflow: hidden; }
+    .faq-answer-inner p { margin: 0; padding: 0 54px 21px 21px; color: #c6b4bd; font-size: .83rem; line-height: 1.7; opacity: 0; transform: translateY(-5px); transition: opacity .25s .04s,transform .3s; }
+    .faq-item[open] .faq-answer-inner p { opacity: 1; transform: none; }
+    .faq-answer-inner a { color: #fdfbd4; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .faq-more { margin: 18px 0 0; color: #bbaab3; font-size: .77rem; }
+    .faq-more a { color: #fdfbd4; font-weight: 800; text-decoration: none; }
+    .faq-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .real-screens { padding-block: 100px 112px; background: #f6f2e9; color: #22170e; }
+    .real-screens .section-kicker { color: #713600; }
+    .real-screens .section-title em { color: #c05800; }
+    .real-screens .section-copy { color: #615041; }
+    .real-screens-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 40px; }
+    .real-screens-head .section-copy { max-width: 400px; margin-bottom: 5px; }
+    .shot-filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 22px; }
+    .shot-filter { min-height: 38px; padding: 0 15px; border: 1px solid rgba(51,26,39,.15); border-radius: 999px; background: transparent; color: #755c68; font-size: .75rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .shot-filter:hover { transform: translateY(-2px); border-color: #cd7890; }
+    .shot-filter[aria-pressed="true"] { border-color: #c05800; background: #c05800; color: #fdfbd4; box-shadow: 0 7px 18px rgba(192,88,0,.22); }
+    .shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .shot-card[hidden] { display: none; }
+    .shot-card { min-width: 0; padding: 14px; border: 1px solid rgba(255,255,255,.72); border-radius: 25px 25px 25px 9px; background: linear-gradient(145deg,rgba(255,255,255,.77),rgba(255,255,255,.43)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9),0 10px 25px rgba(69,36,52,.07); backdrop-filter: blur(18px) saturate(1.18); transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s; }
+    .shot-card:hover { transform: translateY(-7px) rotate(-.4deg); box-shadow: 0 24px 42px rgba(69,36,52,.14); }
+    .shot-card:nth-child(even):hover { transform: translateY(-7px) rotate(.4deg); }
+    .shot-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 1px 2px 11px; }
+    .shot-topline strong { font-size: .82rem; }
+    .shot-topline span { color: #967c88; font-size: .61rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .shot-open { display: block; width: 100%; padding: 0; overflow: hidden; border: 7px solid #21181e; border-radius: 24px; background: #050505; cursor: zoom-in; }
+    .shot-open img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .35s; }
+    .shot-card .shot-open img { clip-path: inset(7% 0 0 0); opacity: .74; transition: clip-path .8s cubic-bezier(.2,.8,.2,1), opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1), filter .35s; }
+    .shot-card.is-visible .shot-open img { clip-path: inset(0); opacity: 1; }
+    .shot-open:hover img, .shot-open:focus-visible img { transform: scale(1.025); filter: brightness(1.1); }
+    .shot-caption { min-height: 35px; margin: 12px 3px 0; color: #765f6b; font-size: .72rem; line-height: 1.45; }
+    .shot-dialog { position: fixed; width: min(92vw, 440px); max-width: 100vw; max-height: 92dvh; padding: 48px 12px 15px; overflow: auto; border: 1px solid rgba(255,255,255,.2); border-radius: 28px; background: #161016; color: white; box-shadow: 0 25px 80px rgba(0,0,0,.65); }
+    .shot-dialog::backdrop { background: rgba(7,4,6,.82); backdrop-filter: blur(8px); }
+    .shot-dialog img { display: block; width: 100%; height: auto; border-radius: 16px; }
+    .shot-dialog p { margin: 12px 4px 0; color: #e0d1d8; font-size: .8rem; }
+    .dialog-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: #2a1d26; cursor: pointer; }
+    .dialog-close:hover { background: #503442; }
+
+    .lyrics-showcase { position: relative; isolation: isolate; overflow: hidden; padding-block: 104px 116px; background: #09090b; color: var(--ink); }
+    .lyrics-showcase::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 76% 48%,rgba(113,54,0,.22),transparent 48%),radial-gradient(ellipse at 20% 90%,rgba(192,88,0,.1),transparent 43%); animation: lyric-aura 13s ease-in-out infinite alternate; }
+    .lyrics-layout { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: clamp(40px,7vw,100px); }
+    .lyrics-copy { position: relative; z-index: 1; }
+    .lyrics-copy h2 { margin: 14px 0 20px; font-size: clamp(2.8rem,5vw,4.7rem); line-height: .96; letter-spacing: -.07em; }
+    .lyrics-copy h2 em { color: var(--md-sys-color-primary); font-style: normal; }
+    .lyrics-copy p { max-width: 480px; color: var(--muted); font-size: 1rem; line-height: 1.72; }
+    .lyrics-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .lyrics-pill { padding: 9px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; background: rgba(255,255,255,.055); color: #f3e8ee; font-size: .68rem; font-weight: 800; letter-spacing: .04em; backdrop-filter: blur(12px); }
+    .lyrics-media { position: relative; justify-self: center; width: min(100%,370px); margin: 0; }
+    .lyrics-media::before { content: ""; position: absolute; z-index: -1; inset: -25px; border-radius: 50%; background: radial-gradient(ellipse,rgba(88,135,255,.3),rgba(197,70,199,.11) 45%,transparent 72%); filter: blur(20px); animation: lyric-aura 9s ease-in-out infinite alternate-reverse; }
+    .lyrics-frame { position: relative; overflow: hidden; padding: 8px; border: 1px solid rgba(255,255,255,.24); border-radius: 34px; background: linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.025) 43%),rgba(255,255,255,.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.23),0 28px 70px rgba(0,0,0,.48),0 0 52px rgba(75,115,255,.12); backdrop-filter: blur(22px) saturate(1.4); }
+    .lyrics-crop { overflow: hidden; border-radius: 26px; background: #050505; }
+    .lyrics-video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: min(74vh,680px); border-radius: 26px; background: #050505; object-fit: contain; }
+    .lyrics-media figcaption { margin-top: 14px; color: #aa9ba3; font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-align: center; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.8,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @keyframes phone-float { 0%,100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-12px); } }
+    @keyframes glass-float { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-10px); } }
+    @keyframes glass-loop-one { from { transform: rotateX(62deg) rotateZ(-25deg); } to { transform: rotateX(62deg) rotateZ(8deg); } }
+    @keyframes glass-loop-two { from { transform: rotateY(58deg) rotateZ(24deg); } to { transform: rotateY(58deg) rotateZ(-12deg); } }
+    @keyframes glass-loop-three { from { transform: rotateX(70deg) rotateY(-18deg) rotateZ(-16deg); } to { transform: rotateX(70deg) rotateY(-18deg) rotateZ(18deg); } }
+    @keyframes glass-orbit { to { transform: rotate(360deg); } }
+    @keyframes halo-drift { from { transform: translate3d(-7px,4px,0) rotate(-7deg); } to { transform: translate3d(12px,-10px,0) rotate(8deg); } }
+    @keyframes lyric-aura { from { transform: translate3d(-1.5%,0,0) scale(.97); opacity: .72; } to { transform: translate3d(1.5%,-1%,0) scale(1.04); opacity: 1; } }
+
+    @keyframes orbit { to { transform: rotate(346deg); } }
+    @keyframes pulse-bars { to { transform: scaleY(.45); opacity: .6; } }
+    @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+    @keyframes led-breathe { 0%,100% { opacity: .45; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.18); } }
+    @keyframes watermark-drift { to { transform: translate3d(-2.5%, 7px, 0) scale(1.025); } }
+    @keyframes option-arrive { to { opacity: 1; transform: translateY(0); } }
+    @keyframes icon-arrive { 0% { transform: scale(.72) rotate(-9deg); } 72% { transform: scale(1.08) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
+    @keyframes logo-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    @keyframes signal-wave { to { transform: scaleY(.42); opacity: .55; } }
+    @keyframes rupee-breathe { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+    @media (max-width: 980px) {
+      .wrap { width: min(var(--content), calc(100% - 44px)); }
+      .hero { min-height: 610px; gap: 20px; }
+      .hero h1 { font-size: clamp(3.4rem, 8vw, 5.4rem); }
+      .hero-art { transform: scale(.9); transform-origin: center; }
+      .orbit { width: 390px; height: 390px; }
+      .feature-grid { grid-template-columns: 1.1fr 1fr; grid-template-rows: 215px 215px 215px; }
+      .feature-card-main { grid-row: span 2; }
+      .feature-card-small:last-child { grid-column: 2; }
+      .screen-deck { gap: 14px; }
+      .device-screen { height: 460px; }
+      .now-art { height: 215px; }
+      .capability-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .about-layout { gap: 30px; }
+      .shot-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .lyrics-layout { gap: 35px; }
     }
-    img.logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 20px;
-      margin-bottom: 16px;
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 100px; }
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid var(--line); background: #130c11; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 15px 5px; border-bottom: 1px solid var(--line); }
+      .nav-cta { padding: 10px 13px; font-size: .78rem; }
+      .menu-toggle { display: grid; place-items: center; }
+      .hero { grid-template-columns: 1fr; gap: 7px; padding-block: 62px 40px; }
+      .hero h1 { max-width: 570px; margin-top: 23px; font-size: clamp(3.5rem, 14.5vw, 6rem); }
+      .hero-intro { max-width: 450px; font-size: .98rem; }
+      .hero-actions { margin-top: 24px; }
+      .hero-art { min-height: 495px; margin-top: 10px; transform: scale(.94); }
+      .phone { width: 250px; transform: rotate(3deg); }
+      .phone-screen { min-height: 488px; }
+      .tag-top { top: 92px; left: -2px; }
+      .tag-bottom { bottom: 58px; right: -2px; }
+      .sound-disc { right: -1px; top: 10px; width: 100px; height: 100px; }
+      .sound-disc span { font-size: .55rem; }
+      .orbit { width: 355px; height: 355px; }
+      .art-glow { width: 295px; height: 340px; }
+      .glass-sculpture { width: 350px; height: 300px; }
+      .ticker-line { gap: 14px 25px; font-size: .65rem; }
+      .features { padding-block: 77px 82px; }
+      .features-head, .screens-head { display: block; margin-bottom: 30px; }
+      .features-head .section-copy { margin-top: 16px; }
+      .section-title { font-size: clamp(2.7rem, 11vw, 4rem); }
+      .section-copy { font-size: .95rem; }
+      .feature-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 360px 230px 230px; gap: 11px; }
+      .feature-card-main { grid-column: span 2; grid-row: auto; padding: 23px; }
+      .feature-card-main h3 { font-size: 1.8rem; }
+      .feature-card-main .feature-art { left: 13%; right: 13%; bottom: 19px; height: 155px; }
+      .feature-card-small { padding: 17px; }
+      .feature-card h3 { font-size: 1.1rem; }
+      .feature-card p { font-size: .76rem; }
+      .feature-icon { width: 43px; height: 43px; right: 14px; bottom: 13px; border-radius: 15px 15px 15px 5px; }
+      .screens-section { padding-block: 76px 84px; }
+      .screen-deck { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; padding: 0 2px 25px; scroll-snap-type: x mandatory; }
+      .screen-card, .screen-card:nth-child(2), .screen-card:nth-child(3) { width: min(78vw, 300px); flex: 0 0 min(78vw, 300px); margin: 0; scroll-snap-align: center; }
+      .device { padding: 7px; border-radius: 31px; }
+      .device-screen { height: 450px; border-radius: 24px; }
+      .screen-deck::-webkit-scrollbar { height: 4px; }
+      .screen-deck::-webkit-scrollbar-thumb { border-radius: 9px; background: #d9b5c3; }
+      .download { padding-block: 74px; }
+      .download-panel { grid-template-columns: 1fr; gap: 25px; padding: 32px 25px; border-radius: 32px 32px 32px 9px; }
+      .download-head { align-items: flex-start; gap: 14px; }
+      .download-logo { width: 58px; height: 58px; border-radius: 18px; }
+      .download-copy h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+      .download-panel::before { right: -175px; }
+      .download-panel .button-primary { justify-self: start; }
+      .support { padding-bottom: 76px; }
+      .support-panel { grid-template-columns: 1fr; gap: 8px; padding: 28px 23px; }
+      .support-visual { position: absolute; top: -14px; right: -32px; width: 130px; height: 130px; opacity: .32; }
+      .support-orbit { inset: 5px; }
+      .support-rupee { width: 65px; height: 65px; border-radius: 22px 22px 22px 6px; font-size: 2.2rem; }
+      .contact { padding-bottom: 60px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; gap: 17px; padding: 22px; }
+      .contact-email { font-size: .82rem; overflow-wrap: anywhere; }
+      .footer-inner { min-height: 100px; flex-wrap: wrap; justify-content: space-between; padding-block: 22px; }
+      .footer-left { width: 100%; }
+      .capabilities { padding-block: 77px 82px; }
+      .capabilities-head, .real-screens-head { display: block; margin-bottom: 29px; }
+      .lyrics-showcase { padding-block: 78px 88px; }
+      .lyrics-layout { grid-template-columns: 1fr; gap: 28px; }
+      .lyrics-media { width: min(82vw,360px); }
+      .lyrics-crop { position: relative; aspect-ratio: 9 / 15; }
+      .lyrics-video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; object-position: center 55%; }
+      .capabilities-head .section-copy, .real-screens-head .section-copy { margin-top: 15px; }
+      .capability-grid { grid-template-columns: 1fr; gap: 12px; }
+      .cap-card { padding: 22px; }
+      .about-pulse { padding-block: 78px; }
+      .about-layout { grid-template-columns: 1fr; gap: 24px; }
+      .about-visual { min-height: 300px; }
+      .about-orbit { width: 240px; height: 240px; }
+      .about-logo { width: 135px; height: 135px; border-radius: 36px; }
+      .about-wave { bottom: 2px; }
+      .faq-section { padding-block: 76px 82px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+      .faq-heading { position: static; }
+      .faq-item summary { min-height: 66px; padding: 17px 18px; font-size: .88rem; }
+      .faq-answer-inner p { padding: 0 44px 19px 18px; font-size: .8rem; }
+      .real-screens { padding-block: 76px 84px; }
+      .shot-grid { display: flex; overflow-x: auto; gap: 14px; padding: 0 1px 18px; scroll-snap-type: x mandatory; }
+      .shot-card { width: min(82vw, 360px); max-width: 360px; flex: 0 0 min(82vw, 360px); margin: 0; scroll-snap-align: start; }
+      .shot-open { max-height: 620px; }
+      .shot-open img { max-height: 600px; object-fit: cover; object-position: top; }
+      .shot-caption { min-height: 0; }
+      .reveal { transform: translateY(13px); }
     }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 26px;
-      color: #ffffff;
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero h1 { font-size: 3.25rem; }
+      .hero-art { margin-inline: -10px; transform: scale(.86); }
+      .glass-sculpture { width: min(92vw,350px); height: 290px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .button-primary { width: 100%; }
+      .button-quiet { justify-content: center; }
+      .feature-grid { grid-template-rows: 340px 245px 245px; }
+      .feature-card-small { padding: 14px; }
+      .hero-phone { width: 246px; }
+      .hero-phone .phone-screen { height: 480px; }
     }
-    p {
-      color: #b3afd0;
-      line-height: 1.5;
-      font-size: 15px;
-      margin-bottom: 24px;
+    @media (max-width: 700px) {
+      .live-strip { min-height: 27px; gap: 8px; font-size: .5rem; letter-spacing: .07em; }
+      .live-strip time { min-width: 80px; font-size: .58rem; }
+      .live-meta { display: none; }
+      .ticker-line { font-size: .65rem; }
+      .pointer-rig { display: none; }
     }
-    .repo-box {
-      background: #0f0d26;
-      padding: 12px 16px;
-      border-radius: 8px;
-      border: 1px dashed #7c3aed;
-      word-break: break-all;
-      font-family: monospace;
-      color: #c4b5fd;
-      margin-bottom: 24px;
-      user-select: all;
-    }
-    .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: white;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 16px;
-      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
-    }
-    .info {
-      margin-top: 24px;
-      font-size: 13px;
-      color: #7b76a0;
-    }
+    @media (hover: none), (pointer: coarse) { .pointer-rig { display: none; } }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="repo/icon.png" alt="Pulse Music" class="logo">
-    <h1>Pulse Music F-Droid Repository</h1>
-    <p>Add this repository directly to your F-Droid or Droid-ify app to install and receive automatic OTA updates for Pulse Music.</p>
-    
-    <div class="repo-box">
-      https://muthumanikandanb2005-ux.github.io/fdroid-repo/repo
-    </div>
-
-    <a href="fdroidrepos://muthumanikandanb2005-ux.github.io/fdroid-repo/repo?fingerprint=" class="btn">
-      Add to F-Droid
-    </a>
-
-    <div style="margin-top: 16px;">
-      <a href="https://pulsemusic-75581-main.netlify.app/" target="_blank" style="color: #38bdf8; text-decoration: none; font-size: 14px; font-weight: 500;">
-        🌐 Open Official Web Player (No Install)
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Pulse Music home">
+        <span class="brand-mark"><img src="assets/pulse-logo.png" alt=""></span>
+        <span class="brand-word">PULSE <span>MUSIC</span></span>
       </a>
+      <div class="nav-links" id="nav-links">
+        <a href="https://pulse-webplayer.netlify.app/" target="_blank" style="color:#00E5FF; font-weight:800; display:inline-flex; align-items:center; gap:4px;">🌐 Web Player <span style="font-size:0.7em;">↗</span></a>
+        <a href="#features">Features</a>
+        <a href="#screens">App preview</a>
+        <a href="#about-pulse">About Pulse</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-cta" href="#download">Get Pulse <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="live-strip wrap" aria-label="Live local timecode and Pulse motion status">
+      <span>Your clock</span><time id="pulse-clock">00:00:00:00</time><span class="live-separator">/</span>
+      <span class="live-signal"><i aria-hidden="true"></i> Sound in motion</span><span class="live-meta">PULSE MUSIC · LIVE CLOCK</span>
+    </div>
+    <div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Your world. Your sound.</span>
+        <h1 id="hero-title">Pulse Music.<br>Life has a<br><span class="accent">soundtrack.</span></h1>
+        <p class="hero-intro">A music streaming app for the moments that move you. Turn up the feeling. Find your pulse.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#download" aria-label="Choose an Android APK to download">
+            Download App (v4.2.15)
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17.5v2A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button-primary" href="https://pulse-webplayer.netlify.app/" target="_blank" style="background:linear-gradient(135deg, #00E5FF, #0088cc); color:#000; font-weight:800; box-shadow:0 10px 30px rgba(0,229,255,0.28);">
+            🌐 Launch Web Player
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a class="button-quiet" href="#support">💖 Support via UPI</a>
+        </div>
+        <p class="credit">Owned and developed by <strong>Manikandan</strong></p>
+
+        <!-- Live Platform Downloads & Ecosystem Metrics -->
+        <div class="stats-pills" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:8px 14px; font-size:0.84rem; display:flex; align-items:center; gap:8px;">
+            <span style="font-size:1.1rem;">📱</span>
+            <span><strong style="color:#00E5FF;">40,000+</strong> <small style="color:rgba(255,255,255,0.7);">Other Platforms (F-Droid, Orion, Web)</small></span>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:8px 14px; font-size:0.84rem; display:flex; align-items:center; gap:8px;">
+            <span style="font-size:1.1rem;">⚡</span>
+            <span><strong id="hero-github-count" style="color:#10B981;">28,000+</strong> <small style="color:rgba(255,255,255,0.7);">GitHub Releases Downloads</small></span>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:8px 14px; font-size:0.84rem; display:flex; align-items:center; gap:8px;">
+            <span style="font-size:1.1rem;">🌐</span>
+            <span><strong id="hero-total-count" style="color:#fdfbd4;">68,000+</strong> <small style="color:rgba(255,255,255,0.7);">Total Global Installs</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Pulse Music app preview on a phone">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="art-glow" aria-hidden="true"></div>
+        <div class="glass-sculpture" aria-hidden="true"><span class="glass-loop loop-one"></span><span class="glass-loop loop-two"></span><span class="glass-loop loop-three"></span></div>
+        <div class="sound-disc" aria-hidden="true"><span>A NEW<br>RHYTHM<br>STARTS HERE</span></div>
+        <div class="float-tag tag-top" aria-hidden="true">
+          <span class="tag-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 17V7m4 14V3m4 16V5m4 12V7m4 10V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span><small>MADE FOR YOUR MOMENT</small><strong>Find your flow</strong></span>
+        </div>
+        <div class="phone legacy-phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span class="status-icons"><span></span><span></span><b>▰</b></span></div>
+            <div class="phone-head"><span class="phone-brand"><span class="mini-mark">Ⅱ</span> PULSE</span><span class="avatar">M</span></div>
+            <p class="phone-sub">Good evening</p>
+            <h2 class="phone-greeting">Find your<br>feeling.</h2>
+            <div class="searchbar"><span aria-hidden="true">⌕</span> Search songs, artists, moods</div>
+            <p class="mood-label">What's your mood?</p>
+            <div class="mood-chips"><span class="mood-chip">Chill</span><span class="mood-chip">Focus</span><span class="mood-chip">Move</span></div>
+            <div class="phone-featured"><span class="feature-overline">YOUR DAILY MIX</span><strong>Slow mornings<span>A softer start to the day</span></strong></div>
+            <div class="phone-row-title"><span>Made for you</span><small>See all</small></div>
+            <div class="mini-albums">
+              <div class="mini-album"><div class="album-art art-one"></div><b class="album-name">Afterglow</b><small class="album-artist">Sundays in June</small></div>
+              <div class="mini-album"><div class="album-art art-two"></div><b class="album-name">Blue Hour</b><small class="album-artist">Nova Bloom</small></div>
+              <div class="mini-album"><div class="album-art art-three"></div><b class="album-name">Open Air</b><small class="album-artist">The Wild Keys</small></div>
+            </div>
+            <div class="mini-player">
+              <div class="mini-cover"></div><div class="mini-track"><b>Afterglow</b><small>Sundays in June</small></div>
+              <button class="mini-play" type="button" aria-label="Pause preview" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="phone hero-phone">
+          <div class="phone-screen"><img src="assets/pulse-app-1.png" alt="Pulse Music Now Playing screen with album art, controls, and lyrics"></div>
+        </div>
+        <span class="hero-shot-label">Inside Pulse · now playing</span>
+        <div class="float-tag tag-bottom" aria-hidden="true">
+          <span class="tag-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 12h2l2-6 4 12 2-6h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><small>YOUR SOUND</small><strong>All in one place</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Pulse Music: play, feel, repeat">
+      <div class="ticker-line" aria-hidden="true"><span>Play what moves you</span><span>Feel every beat</span><span>Keep your rhythm</span><span>Repeat the feeling</span><span>Play what moves you</span><span>Feel every beat</span><span>Keep your rhythm</span><span>Repeat the feeling</span></div>
     </div>
 
-    <div class="info">
-      Owned and Developed by Manikandan<br>
-      UPI Support: <code>muthu.b@superyes</code><br>
-      Version: v4.1.3 (Build 113) • License: Proprietary / GPL-3.0
+    <section class="capabilities wrap" id="features" aria-labelledby="capabilities-title">
+      <div class="capabilities-head reveal">
+        <div><span class="section-kicker">01 / Built for your listening</span><h2 class="section-title" id="capabilities-title">Your music.<br><em>Your settings.</em></h2></div>
+        <p class="section-copy">From lossless playback to lyrics that follow along, Pulse gives you room to tune the listening experience to your taste.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="cap-card reveal" style="--reveal-delay:30ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">⇄</span><div><span class="cap-index">01 / Together</span><h3>Bring everyone into the song</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Account &amp; integrations</strong>Manage connected services from one place.</span></li>
+            <li><span><strong>Listen together</strong>Share a code and play the same music, in time.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:80ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">♫</span><div><span class="cap-index">02 / Audio quality</span><h3>Choose how music reaches you</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Audio sources</strong>Choose where audio comes from and the order used.</span></li>
+            <li><span><strong>Wi-Fi &amp; mobile quality</strong>Set a quality for each connection; Lossless is shown in the app.</span></li>
+            <li><span><strong>Dolby Atmos</strong>Atmos tracks fall back to their usual version when the device cannot play them.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:130ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">≋</span><div><span class="cap-index">03 / Playback</span><h3>Shape the sound and flow</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Seven-band equalizer</strong>Adjust tone and balance.</span></li>
+            <li><span><strong>Crossfade &amp; loudness</strong>Blend one track into the next and even out track volume.</span></li>
+            <li><span><strong>Skip silence &amp; spatial audio</strong>Trim gaps longer than a second and widen stereo for an immersive feel.</span></li>
+            <li><span><strong>Automix <span class="beta">BETA</span></strong>Time and blend transitions automatically; choose its background-analysis performance level (Balanced is shown).</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:30ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">◉</span><div><span class="cap-index">04 / Output</span><h3>Fine-tune the audio path</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Output precision</strong>Choose 16-bit PCM or 32-bit float; view the active output path and sample rate.</span></li>
+            <li><span><strong>USB DAC support</strong>Prefer an external DAC when connected.</span></li>
+            <li><span><strong>Music-only version</strong>For music videos, show video details while the catalogue audio version loads.</span></li>
+            <li><span><strong>Smart audio alignment</strong>An advanced option that analyzes audio waveforms.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:80ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">↓</span><div><span class="cap-index">05 / Downloads</span><h3>Take your music with you</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Lossless downloads</strong>About 35 MB per track, independent of connection.</span></li>
+            <li><span><strong>Wi-Fi-only downloads</strong>Block downloads over cellular data.</span></li>
+            <li><span><strong>Compatible exports</strong>Export downloads that support it.</span></li>
+            <li><span><strong>Song &amp; image cache</strong>Set the song cache limit, clear audio cache, or clear artwork cache.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:130ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">✳</span><div><span class="cap-index">06 / Appearance &amp; motion</span><h3>Make the player feel like yours</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>System, light, or dark theme</strong>Pick a look that fits your device.</span></li>
+            <li><span><strong>Artwork options</strong>Full-screen cover art, looping animated covers, the legacy v1.5 mesh gradient, and Spotify Canvas setup.</span></li>
+            <li><span><strong>Motion &amp; glass</strong>Freeze the drifting player gradient, replace frosted blur with solid fills, or enable Liquid Glass on Android 12+ (uses more GPU).</span></li>
+            <li><span><strong>High performance mode</strong>Full animations and blur, with a higher display refresh rate request.</span></li>
+            <li><span><strong>Cellular animation control</strong>Choose whether animated covers can play over mobile data.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:30ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">≡</span><div><span class="cap-index">07 / Lyrics</span><h3>Follow every line</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Synced lyrics</strong>Light up words as they are sung.</span></li>
+            <li><span><strong>Focused reading</strong>Blur unfocused lines to keep attention on the current lyric.</span></li>
+            <li><span><strong>Lyrics sources</strong>Choose from the available lyrics providers.</span></li>
+            <li><span><strong>Translation language</strong>Use the app language for lyric translations.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:80ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">▤</span><div><span class="cap-index">08 / Local music</span><h3>Keep your own library tidy</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Local music folders</strong>Choose audio folders on your device.</span></li>
+            <li><span><strong>Filter non-music audio</strong>Hide clips under 30 seconds, WAV files, voice notes, recordings, and system sounds.</span></li>
+            <li><span><strong>Song cache</strong>Keep downloaded audio ready for quick seeking and replay; the screen shows a 512 MB limit.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:130ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">⌁</span><div><span class="cap-index">09 / Your listening</span><h3>Look back and take your data</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Replay</strong>See your top songs, artists, albums, and genres.</span></li>
+            <li><span><strong>Work out genres</strong>Ask Last.fm for an artist’s genres; the setting says only the artist name is sent.</span></li>
+            <li><span><strong>Import &amp; export</strong>Export settings and listening history as JSON, or import them to replace data on this device.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:30ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">☷</span><div><span class="cap-index">10 / Queue &amp; preferences</span><h3>Set the little rules</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Play next on swipe</strong>Add a swiped track next, or send it to the end of the queue.</span></li>
+            <li><span><strong>Session behavior</strong>Avoid repeats during a session and choose whether playback stops when the app closes from Recents.</span></li>
+            <li><span><strong>Player display</strong>Hide the volume bar or song status.</span></li>
+            <li><span><strong>Settings search</strong>Find a control by searching settings.</span></li>
+            <li><span><strong>App language</strong>Choose the language used by the app.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:80ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">⌂</span><div><span class="cap-index">11 / Home &amp; discovery</span><h3>Start with the mood</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Mood filters</strong>Browse All, Relax, Sleep, Energize, Sad, and Romance.</span></li>
+            <li><span><strong>Quick Picks &amp; radio</strong>Jump into quick picks or start a radio; tune the Discover mix.</span></li>
+            <li><span><strong>Heard in Shorts</strong>Explore a horizontal carousel of music picks.</span></li>
+            <li><span><strong>Mini-player &amp; navigation</strong>Keep the current song close while moving through Home, Mix, Analytics, Library, and Search.</span></li>
+          </ul>
+        </article>
+        <article class="cap-card reveal" style="--reveal-delay:130ms">
+          <div class="cap-top"><span class="cap-icon" aria-hidden="true">▶</span><div><span class="cap-index">12 / Now playing</span><h3>A player that follows the music</h3></div></div>
+          <ul class="cap-items">
+            <li><span><strong>Album-led color</strong>Let cover art set the player’s accent and background gradient.</span></li>
+            <li><span><strong>Full playback controls</strong>Scrub progress, favorite a track, shuffle, repeat, and move between songs.</span></li>
+            <li><span><strong>More than a cover</strong>Switch between lyrics, track info, queue, and other player details.</span></li>
+            <li><span><strong>Playback status</strong>See the playing source, lossless status, and connected output when available.</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="cap-note reveal"><span aria-hidden="true">✦</span><span><strong>Feature availability can depend on device and source.</strong> The app indicates when device support is unavailable, and some controls are marked beta or experimental.</span></p>
+    </section>
+
+    <section class="real-screens" id="screens" aria-labelledby="real-screens-title">
+      <div class="wrap">
+        <div class="real-screens-head reveal">
+          <div><span class="section-kicker">02 / Inside the app</span><h2 class="section-title" id="real-screens-title">Real screens.<br><em>Every beat.</em></h2></div>
+          <p class="section-copy">Home, Now Playing, and settings screens from Pulse Music. Choose a view or tap any screen to expand it.</p>
+        </div>
+        <div class="shot-filters" role="group" aria-label="Filter app screenshots">
+          <button class="shot-filter" type="button" data-filter="all" aria-pressed="false">All screens</button>
+          <button class="shot-filter" type="button" data-filter="listen" aria-pressed="true">Home &amp; player</button>
+          <button class="shot-filter" type="button" data-filter="settings" aria-pressed="false">Settings</button>
+        </div>
+        <div class="shot-grid">
+          <article class="shot-card reveal" data-category="listen"><div class="shot-topline"><strong>Home &amp; discovery</strong><span>01 / 04</span></div><button class="shot-open" type="button" data-shot="assets/pulse-app-3.png" data-caption="Mood filters, Quick Picks, Heard in Shorts, a mini-player, and Home, Mix, Analytics, Library, and Search navigation."><img src="assets/pulse-app-3.png" alt="Pulse Music Home screen with mood filters, Quick Picks, Heard in Shorts carousel, mini-player, and navigation" loading="lazy"></button><p class="shot-caption">Mood filters, Quick Picks, Heard in Shorts, mini-player, and five-tab navigation.</p></article>
+          <article class="shot-card reveal" data-category="listen"><div class="shot-topline"><strong>Now playing · Lyrics</strong><span>02 / 04</span></div><button class="shot-open" type="button" data-shot="assets/pulse-app-1.png" data-caption="Cover art, song details, progress, favorite, shuffle, previous/next, play/pause, repeat, and a lyrics panel."><img src="assets/pulse-app-1.png" alt="Pulse Music Now Playing screen with album artwork, progress slider, playback controls, and lyrics panel" loading="lazy"></button><p class="shot-caption">Cover art, progress, playback controls, and lyrics panel.</p></article>
+          <article class="shot-card reveal" data-category="listen"><div class="shot-topline"><strong>Now playing · Color</strong><span>03 / 04</span></div><button class="shot-open" type="button" data-shot="assets/pulse-app-2.png" data-caption="The player reflects the current cover art with a matching accent, background color, and playback controls."><img src="assets/pulse-app-2.png" alt="Pulse Music player with teal album-art accent, track details, progress, and playback controls" loading="lazy"></button><p class="shot-caption">Artwork-led colors carry through the player controls and backdrop.</p></article>
+          <article class="shot-card reveal" data-category="listen"><div class="shot-topline"><strong>Now playing · Lossless</strong><span>04 / 04</span></div><button class="shot-open" type="button" data-shot="assets/pulse-app-4.png" data-caption="Now Playing view with a Lossless badge, output indicator, progress waveform, playback controls, and lyrics access."><img src="assets/pulse-app-4.png" alt="Pulse Music Now Playing screen with Lossless badge, output indicator, waveform, controls, and lyrics" loading="lazy"></button><p class="shot-caption">Lossless and output badges, waveform progress, and lyrics access.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Quality &amp; downloads</strong><span>01 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-1.png" data-caption="Audio sources, connection quality, downloads, and Listen together."><img src="assets/pulse-settings-1.png" alt="Pulse Music settings for account, Listen together, audio quality and downloads" loading="lazy"></button><p class="shot-caption">Lossless quality, Wi-Fi-only downloads, and shared listening.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Mix &amp; appearance</strong><span>02 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-2.png" data-caption="Automix, skip silence, spatial audio, equalizer, themes, animation, blur, and Liquid Glass."><img src="assets/pulse-settings-2.png" alt="Pulse Music Automix, equalizer, themes, animation and Liquid Glass settings" loading="lazy"></button><p class="shot-caption">Automix, seven-band equalizer, themes, and motion controls.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Playback &amp; output</strong><span>03 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-3.png" data-caption="Download options, playback format, USB DAC, loudness normalization, crossfade, and Automix."><img src="assets/pulse-settings-3.png" alt="Pulse Music output precision, USB DAC, loudness normalization and crossfade settings" loading="lazy"></button><p class="shot-caption">Output precision, USB DAC, loudness normalization, and crossfade.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Artwork &amp; lyrics</strong><span>04 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-4.png" data-caption="Animated and full-screen artwork, Spotify Canvas, synced lyrics, and translation settings."><img src="assets/pulse-settings-4.png" alt="Pulse Music animated cover art, full-screen artwork, synced lyrics and lyric sources settings" loading="lazy"></button><p class="shot-caption">Animated cover art, synced lyrics, and translation options.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Local music &amp; Replay</strong><span>05 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-5.png" data-caption="Performance, local music folders, cache controls, Replay, and genre lookup."><img src="assets/pulse-settings-5.png" alt="Pulse Music local folders, cache, Replay and genre lookup settings" loading="lazy"></button><p class="shot-caption">Local folders, cache controls, Replay, and genre lookup.</p></article>
+          <article class="shot-card reveal" data-category="settings" hidden><div class="shot-topline"><strong>Queue &amp; data</strong><span>06 / 06</span></div><button class="shot-open" type="button" data-shot="assets/pulse-settings-6.png" data-caption="JSON data transfer, queue behavior, language, and advanced options."><img src="assets/pulse-settings-6.png" alt="Pulse Music export and import data, queue behavior, language and advanced settings" loading="lazy"></button><p class="shot-caption">Queue behavior, language, and JSON data import/export.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="shot-dialog" aria-label="Expanded Pulse Music screenshot">
+      <button class="dialog-close" type="button" aria-label="Close screenshot">×</button>
+      <img alt="">
+      <p></p>
+    </dialog>
+
+    <section class="features wrap legacy-section" id="legacy-features" aria-labelledby="features-title">
+      <div class="features-head">
+        <div><span class="section-kicker">01 / Meet Pulse</span><h2 class="section-title" id="features-title">Less noise.<br><em>More music.</em></h2></div>
+        <p class="section-copy">A little space for the songs you love, the ones you’re about to find, and everything in between.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-main">
+          <span class="feature-number">01 — YOUR SOUND, IN COLOR</span>
+          <h3>Music for every side of you.</h3>
+          <p>From slow starts to late-night energy, let your listening follow the feeling.</p>
+          <div class="feature-art" aria-hidden="true"></div>
+        </article>
+        <article class="feature-card feature-card-small">
+          <span class="feature-number">02 — FIND IT</span>
+          <h3>Find your next favorite.</h3>
+          <p>Search a song, artist, or the mood you’re in.</p>
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </article>
+        <article class="feature-card feature-card-small">
+          <span class="feature-number">03 — KEEP IT CLOSE</span>
+          <h3>Your music, your way.</h3>
+          <p>Save the tracks and collections you want to come back to.</p>
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.4 8.8c0 5.1-8.4 10-8.4 10s-8.4-4.9-8.4-10A4.3 4.3 0 0 1 12 6.1a4.3 4.3 0 0 1 8.4 2.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        </article>
+        <article class="feature-card feature-card-small">
+          <span class="feature-number">04 — STAY IN FLOW</span>
+          <h3>Keep the moment going.</h3>
+          <p>Move through your queue without losing the feeling.</p>
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17V7m4 12V5m4 14V9m4 8V3m4 14v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        </article>
+        <article class="feature-card feature-card-small">
+          <span class="feature-number">05 — MAKE IT YOURS</span>
+          <h3>A library that feels like you.</h3>
+          <p>Bring your favorites together in one easy-to-reach place.</p>
+          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h13.5A1.5 1.5 0 0 1 20 6v14H6.5A1.5 1.5 0 0 1 5 18.5v-14ZM5 17h15M8 8h8M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="screens-section legacy-section" id="legacy-screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="screens-head">
+          <div><span class="section-kicker">02 / A closer look</span><h2 class="section-title" id="screens-title">A little rhythm<br>in every <em>detail.</em></h2></div>
+          <p class="section-copy">Explore, settle into a song, and keep the things you love close at hand.</p>
+        </div>
+        <div class="screen-deck">
+          <article class="screen-card">
+            <div class="screen-label"><strong>Find a feeling</strong><span>01 / Discover</span></div>
+            <div class="device"><div class="device-screen">
+              <div class="phone-status"><span>9:41</span><span class="status-icons"><span></span><span></span><b>▰</b></span></div>
+              <div class="appbar"><b>Explore</b><span class="round-icon">⌕</span></div>
+              <h3 class="search-screen-title">What sounds<br>like you?</h3>
+              <p class="screen-hint">Search for a song, artist, or mood.</p>
+              <div class="search-field"><span>⌕</span> Find something good</div>
+              <div class="recent-title">Browse by mood</div>
+              <div class="genre-grid"><div class="genre-tile">Easy listening</div><div class="genre-tile">Focus</div><div class="genre-tile">Feel good</div><div class="genre-tile">Late night</div></div>
+              <div class="recent-title">Recently played</div>
+              <div class="track-row"><div class="track-cover"></div><span class="track-meta"><b>Afterglow</b><small>Sundays in June</small></span><span class="track-more">•••</span></div>
+              <div class="bottom-nav"><span><i>⌂</i>Home</span><span><i>⌕</i>Explore</span><span><i>♡</i>Library</span><span><i>◉</i>Profile</span></div>
+            </div></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-label"><strong>Stay in the song</strong><span>02 / Now playing</span></div>
+            <div class="device"><div class="device-screen">
+              <div class="phone-status"><span>9:41</span><span class="status-icons"><span></span><span></span><b>▰</b></span></div>
+              <div class="appbar"><span class="round-icon">⌄</span><b>NOW PLAYING</b><span class="round-icon">•••</span></div>
+              <div class="now-art"></div>
+              <div class="now-song"><span><b>Afterglow</b><small>Sundays in June</small></span><span class="heart">♡</span></div>
+              <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="progress-line"><span></span></div><div class="times"><span>1:24</span><span>3:46</span></div>
+              <div class="controls"><span class="side">↶</span><span>◀</span><span class="big-play">Ⅱ</span><span>▶</span><span class="side">↻</span></div>
+              <div class="bottom-nav"><span><i>⌂</i>Home</span><span><i>⌕</i>Explore</span><span><i>♡</i>Library</span><span><i>◉</i>Profile</span></div>
+            </div></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-label"><strong>Keep your favorites</strong><span>03 / Your library</span></div>
+            <div class="device"><div class="device-screen">
+              <div class="phone-status"><span>9:41</span><span class="status-icons"><span></span><span></span><b>▰</b></span></div>
+              <div class="library-top"><h3>Your library</h3><span class="round-icon">＋</span></div>
+              <div class="filter-tabs"><span>All</span><span>Playlists</span><span>Albums</span></div>
+              <div class="library-feature"><b>Little moments<br>on repeat</b></div>
+              <div class="collection-heading"><span>Playlists</span><span style="color:#d93d60">See all</span></div>
+              <div class="collection"><div class="collection-cover"></div><span><b>Sunday kind of love</b><small>12 tracks · Playlist</small></span></div>
+              <div class="collection"><div class="collection-cover purple"></div><span><b>Soft focus</b><small>8 tracks · Playlist</small></span></div>
+              <div class="collection"><div class="collection-cover gold"></div><span><b>On the bright side</b><small>16 tracks · Playlist</small></span></div>
+              <div class="collection-heading"><span>Recently saved</span><span style="color:#d93d60">See all</span></div>
+              <div class="collection"><div class="track-cover green"></div><span><b>Open Air</b><small>The Wild Keys · Single</small></span></div>
+              <div class="bottom-nav"><span><i>⌂</i>Home</span><span><i>⌕</i>Explore</span><span><i>♡</i>Library</span><span><i>◉</i>Profile</span></div>
+            </div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyrics-showcase" id="rich-lyrics" aria-labelledby="lyrics-title">
+      <div class="lyrics-layout wrap">
+        <div class="lyrics-copy reveal">
+          <span class="section-kicker">03 / Rich synced lyrics</span>
+          <h2 id="lyrics-title">Every word.<br><em>Right on the beat.</em></h2>
+          <p>Follow the song as its lyrics move in sync. Pulse keeps the current line in focus and lets you stay with every moment of the music.</p>
+          <div class="lyrics-pills" aria-label="Lyrics features"><span class="lyrics-pill">Lyrics synced to music</span><span class="lyrics-pill">Focused current line</span></div>
+        </div>
+        <figure class="lyrics-media reveal" style="--reveal-delay:140ms">
+          <div class="lyrics-frame"><div class="lyrics-crop"><video class="lyrics-video" controls playsinline preload="metadata" poster="assets/pulse-rich-lyrics-poster.png" aria-label="Pulse Music rich synced lyrics demonstration"><source src="assets/rich-synced-lyrics.mp4" type="video/mp4">Your browser does not support MP4 video playback.</video></div></div>
+          <figcaption>Rich synced lyrics · Pulse Music</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="about-pulse" id="about-pulse" aria-labelledby="about-title">
+      <div class="about-layout wrap">
+        <div class="about-copy reveal">
+          <span class="section-kicker">04 / About Pulse Music</span>
+          <h2 class="section-title" id="about-title">High-quality music.<br><em>All feeling.</em></h2>
+          <p class="section-copy">Pulse Music is a music player and streaming app developed by Manikandan. Listen to high-quality music ad-free, with a player built around the way you discover and enjoy songs.</p>
+          <p class="section-copy">Explore moods and Quick Picks, follow synced lyrics, shape playback with detailed audio controls, and keep your local music close.</p>
+          <div class="about-badges" aria-label="Pulse Music highlights"><span class="about-badge">Ad-free listening</span><span class="about-badge">High-quality audio</span><span class="about-badge">Developed by Manikandan</span></div>
+        </div>
+        <div class="about-visual reveal" style="--reveal-delay:140ms" aria-label="Pulse Music logo and animated audio signal">
+          <div class="about-orbit"><span class="about-logo" role="img" aria-label="Pulse Music logo"><img src="assets/pulse-logo.png" alt=""></span></div>
+          <div class="about-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download wrap" id="download" aria-labelledby="download-title">
+      <div class="download-panel">
+        <div class="download-copy">
+          <div class="download-head"><span class="download-logo" role="img" aria-label="Pulse Music app icon"><img src="assets/pulse-logo.png" alt=""></span><div class="download-headings"><span class="section-kicker">05 / Take Pulse with you</span><h2 id="download-title">Your next listen starts here.</h2></div></div>
+          <p>Choose the Android build that fits your device. ARM64 is optimized for 64-bit phones; the Universal APK supports all Android devices. Windows 64-bit desktop installer is also live. <strong>40,000+</strong> downloads across other platforms & <strong>28,000+</strong> verified direct GitHub downloads.</p>
+        </div>
+        <div class="download-actions">
+          <div class="apk-downloads" aria-label="Choose how to listen to Pulse Music" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; width:100%;">
+            <a class="button-primary apk-download-link" href="https://pulse-webplayer.netlify.app/" target="_blank" style="background:linear-gradient(135deg, #00E5FF, #0077b6); color:#000; box-shadow:0 10px 24px rgba(0,229,255,0.25);">
+              <span><strong>🌐 Instant Web Player (Online)</strong><small>Zero downloads · Works on Mac, Windows, Linux, iPhone, Android</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button-primary apk-download-link apk-download-universal" href="dl.html?pkg=universal">
+              <span><strong>Download Universal APK</strong><small>v4.2.15 (Build 135) · All Android Phones & Tablets</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button-primary apk-download-link" href="dl.html?pkg=arm64">
+              <span><strong>Download ARM64 APK</strong><small>v4.2.15 · Optimized for 64-bit Modern Androids</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button-primary apk-download-link" href="dl.html?pkg=windows" style="background:#1e1e24; border:1px solid rgba(255,255,255,0.15);">
+              <span><strong>Download Windows Installer</strong><small>v4.2.15 · 64-bit Windows 10 & 11 Setup</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-layout wrap">
+        <div class="faq-heading reveal">
+          <span class="section-kicker">06 / The things you might be wondering</span>
+          <h2 class="section-title" id="faq-title">Good questions.<br><em>Clear answers.</em></h2>
+          <p class="section-copy">A quick guide to Pulse Music, Android downloads, synced lyrics, privacy, and supporting the project.</p>
+          <a class="faq-prompt" href="mailto:muthumanikandanb2005@gmail.com?subject=Pulse%20Music%20question">Still curious? Ask Manikandan</a>
+        </div>
+        <div class="faq-list" aria-label="Frequently asked questions">
+          <details class="faq-item reveal">
+            <summary>What is Pulse Music?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Pulse Music is a music player and streaming app developed by Manikandan. It brings high-quality, ad-free listening together with mood discovery, a flexible player, local music, and rich synced lyrics.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:45ms">
+            <summary>Which platforms does Pulse Music support?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Pulse Music is available for both Android (Universal &amp; ARM64 APKs) and 64-bit Windows 10/11 via our Desktop Installer on the Download page.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:90ms">
+            <summary>Where can I download Pulse Music safely?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Use either Android download button on this website. Both link to the Pulse Music project’s <a href="https://github.com/muthumanikandanb2005-ux/PulseMusic/releases" target="_blank" rel="noopener noreferrer">official GitHub releases</a>. Avoid APKs from unfamiliar sites.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:135ms">
+            <summary>What is the difference between ARM64 and Universal APKs?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>The ARM64 build is optimized for 64-bit Android devices. The Universal APK is designed for wider device compatibility. If you are unsure which one fits your phone, choose Universal.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:180ms">
+            <summary>Are there Stable and Nightly builds?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>This website tracks the latest v4.2.15 stable release builds across Android and Windows with in-app OTA update support.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:225ms">
+            <summary>Does Pulse Music include rich synced lyrics?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Yes. Pulse can display lyrics in sync with a song, highlighting the line as it plays. The <a href="#rich-lyrics">rich synced lyrics preview</a> on this page shows the feature in action.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:270ms">
+            <summary>How is my privacy handled?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Pulse has optional integrations that can connect to other services. The Work out genres setting says only the artist name is sent to Last.fm for genre lookup. Review each integration’s details before enabling it, or <a href="mailto:muthumanikandanb2005@gmail.com?subject=Pulse%20Music%20privacy%20question">contact Manikandan</a> with a specific privacy question.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:315ms">
+            <summary>Is the Pulse Music source code open?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>The website publishes Android release APKs through GitHub. Check the <a href="https://github.com/muthumanikandanb2005-ux/PulseMusic" target="_blank" rel="noopener noreferrer">Pulse Music repository</a> for its current source code and license information.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:350ms">
+            <summary>Can I listen in Lossless or Dolby Atmos?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Pulse includes audio-quality choices for Wi-Fi, mobile data, and downloads. Track, source, connection, and device support affect what is available. If a device cannot play Dolby Atmos, the app can use the track’s usual version instead.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:385ms">
+            <summary>Can I listen to downloaded songs offline?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Downloaded audio is kept on your device for replay. Whether a song can be downloaded depends on the music source and track. You can also make downloads Wi-Fi-only in settings.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:420ms">
+            <summary>Can Pulse Music play audio already on my phone?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Yes. Choose your local music folders in the app. You can also filter short clips, recordings, voice notes, and other audio you do not want mixed into your music library.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:455ms">
+            <summary>What does Listen Together do?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Listen Together lets people share a code and play the same music in time. Open Account &amp; integrations or Listen together in the app settings to get started.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:490ms">
+            <summary>How can I tune the sound and transitions?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Playback settings include a seven-band equalizer, loudness normalization, crossfade, skip silence, and spatial audio. Automix is marked beta, so its behavior may vary by device.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:525ms">
+            <summary>Can I use a USB DAC or change output precision?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Pulse has a Prefer USB DAC option and lets you choose 16-bit PCM or 32-bit float output precision. The actual output path and sample rate depend on your device and connected audio hardware.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:560ms">
+            <summary>Can I change the theme and animations?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Choose System, Light, or Dark, then adjust motion and artwork options such as Reduce animation, animated covers, and Liquid Glass. Liquid Glass is listed for Android 12+ and may use more GPU.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:595ms">
+            <summary>Can I choose a lyrics provider or translation language?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Yes. Lyrics settings let you choose from the available lyric sources and set a translation language. Synced lyrics and the focused current-line view can also be adjusted in settings.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:630ms">
+            <summary>Can I export or move my listening data?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Export data saves settings and listening history as one JSON file. Importing a file replaces the settings and history on that device, so keep a backup of anything you want to retain.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:665ms">
+            <summary>What is Replay, and how does genre lookup work?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Replay summarizes your top songs, artists, albums, and genres. The optional Work out genres setting asks Last.fm for an artist’s genres; its description says only the artist name is sent.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:700ms">
+            <summary>How do I manage downloads and storage?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>Set download quality, block downloads over mobile data, and manage your song-cache limit in settings. You can clear the song cache or image cache to free device storage.</p></div></div>
+          </details>
+          <details class="faq-item reveal" style="--reveal-delay:735ms">
+            <summary>How can I support the project?</summary>
+            <div class="faq-answer-grid"><div class="faq-answer-inner"><p>You can support the ongoing work with any amount through UPI. Visit the <a href="#support">Support Pulse Music section</a> to pay or copy the UPI ID <strong>muthu.b@superyes</strong>.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support wrap" id="support" aria-labelledby="support-title">
+      <div class="support-panel reveal">
+        <div class="support-copy">
+          <span class="section-kicker">07 / Keep the rhythm going</span>
+          <h2 id="support-title">Support Pulse Music.</h2>
+          <p>Pulse Music is 100% free, open-source, and strictly ad-free with zero trackers or subscriptions. If Pulse brings joy to your day, consider supporting independent development with any amount through UPI.</p>
+          
+          <div class="support-id" style="display:flex; align-items:center; gap:12px; margin-top:20px;">
+            <span class="support-id-label">UPI ID</span>
+            <code id="upi-id" style="font-size:1.05rem; font-weight:800; color:#fff; background:rgba(255,46,99,0.12); border:1px solid rgba(255,46,99,0.3); padding:8px 16px; border-radius:12px;">muthu.b@superyes</code>
+          </div>
+
+          <div style="margin-top:14px; font-size:0.85rem; color:var(--muted);">
+            <span>Beneficiary: <strong>Muthumanikandan B</strong></span>
+          </div>
+
+          <div class="support-actions" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="button-primary" href="upi://pay?pa=muthu.b%40superyes&amp;pn=Muthumanikandan%20B&amp;tn=Support%20Pulse%20Music&amp;cu=INR" style="background:linear-gradient(135deg, #c05800, #713600); color:#fdfbd4; box-shadow:0 8px 24px rgba(192,88,0,0.35);">
+              🚀 Pay with UPI App <span aria-hidden="true">↗</span>
+            </a>
+            <button class="support-copy-button" type="button" id="copy-upi" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);">
+              📋 Copy UPI ID
+            </button>
+          </div>
+          
+          <p class="support-status" id="upi-status" aria-live="polite"></p>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.8rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span>Supported:</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">Google Pay</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">PhonePe</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">Paytm</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">BHIM</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">Super.money</span>
+            <span style="background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:8px; color:#fff;">Any Bank UPI</span>
+          </div>
+        </div>
+
+        <div class="support-visual" style="display:flex; flex-direction:column; align-items:center; gap:12px; width:auto; height:auto; position:relative; z-index:2;">
+          <div style="background:#ffffff; padding:12px; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,0.5); border:2px solid rgba(255,46,99,0.3);">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=upi%3A%2F%2Fpay%3Fpa%3Dmuthu.b%40superyes%26pn%3DMuthumanikandan%2520B%26tn%3DSupport%2520Pulse%2520Music%26cu%3DINR" alt="UPI QR Code - Scan to Donate with GPay, PhonePe, Paytm, BHIM" width="180" height="180" style="display:block; border-radius:8px;">
+          </div>
+          <span style="font-size:0.75rem; font-weight:700; color:#eec5d2; text-align:center; letter-spacing:0.04em;">Scan with any UPI App</span>
+        </div>
+      </div>
+    </section>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel reveal">
+        <div class="contact-copy"><span class="section-kicker">08 / Get in touch</span><h2 id="contact-title">Questions, ideas, or feedback?</h2></div>
+        <a class="contact-email" href="mailto:muthumanikandanb2005@gmail.com?subject=Pulse%20Music%20enquiry">muthumanikandanb2005@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner wrap">
+      <div class="footer-left"><span class="brand-mark"><img src="assets/pulse-logo.png" alt=""></span><span><strong>PULSE MUSIC</strong><br>Owned and developed by <strong>Manikandan</strong></span></div>
+      <span>© 2026 Pulse Music</span>
+      <a class="footer-top" href="#top">Back to top ↑</a>
     </div>
+  </footer>
+
+  <div class="pointer-rig" aria-hidden="true">
+    <span class="pointer-cross-x"></span><span class="pointer-cross-y"></span><span class="pointer-dot"></span><span class="pointer-readout">X 0000 · Y 0000</span>
   </div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!open));
+      menuButton.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+      menu.classList.toggle('open', !open);
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
+    }));
+
+    const playButton = document.querySelector('.mini-play');
+    playButton.addEventListener('click', () => {
+      const playing = playButton.getAttribute('aria-pressed') === 'true';
+      playButton.setAttribute('aria-pressed', String(!playing));
+      playButton.setAttribute('aria-label', playing ? 'Play preview' : 'Pause preview');
+      playButton.innerHTML = playing
+        ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5V3Z" fill="currentColor"/></svg>'
+        : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    });
+
+    const pulseClock = document.querySelector('#pulse-clock');
+    const padTime = value => String(value).padStart(2, '0');
+    const updatePulseClock = () => {
+      const now = new Date();
+      const frames = Math.floor(now.getMilliseconds() / 1000 * 30);
+      pulseClock.textContent = `${padTime(now.getHours())}:${padTime(now.getMinutes())}:${padTime(now.getSeconds())}:${padTime(frames)}`;
+    };
+    updatePulseClock();
+    const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setInterval(updatePulseClock, reducedMotionPreference ? 1000 : 33);
+
+    const progressFill = document.querySelector('#page-progress-fill');
+    let progressFrame = 0;
+    const updatePageProgress = () => {
+      if (progressFrame) return;
+      progressFrame = requestAnimationFrame(() => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+        progressFill.style.width = `${progress}%`;
+        progressFrame = 0;
+      });
+    };
+    window.addEventListener('scroll', updatePageProgress, { passive: true });
+    window.addEventListener('resize', updatePageProgress, { passive: true });
+    updatePageProgress();
+
+    const pointerRig = document.querySelector('.pointer-rig');
+    const pointerReadout = pointerRig.querySelector('.pointer-readout');
+    const cursorLight = document.querySelector('.cursor-light');
+    const heroArt = document.querySelector('.hero-art');
+    let pendingPointer = null;
+    let pointerFrame = 0;
+    const desktopMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (desktopMotion) {
+      window.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        pendingPointer = event;
+        if (pointerFrame) return;
+        pointerFrame = requestAnimationFrame(() => {
+          const x = Math.round(pendingPointer.clientX);
+          const y = Math.round(pendingPointer.clientY);
+          pointerRig.style.setProperty('--pointer-x', `${x}px`);
+          pointerRig.style.setProperty('--pointer-y', `${y}px`);
+          cursorLight.style.setProperty('--light-x', `${x}px`);
+          cursorLight.style.setProperty('--light-y', `${y}px`);
+          cursorLight.classList.add('is-visible');
+          const artBounds = heroArt.getBoundingClientRect();
+          if (pendingPointer.clientX >= artBounds.left && pendingPointer.clientX <= artBounds.right && pendingPointer.clientY >= artBounds.top && pendingPointer.clientY <= artBounds.bottom) {
+            const glassX = ((pendingPointer.clientX - artBounds.left) / artBounds.width - .5) * 18;
+            const glassY = ((pendingPointer.clientY - artBounds.top) / artBounds.height - .5) * 16;
+            heroArt.style.setProperty('--glass-x', `${glassX.toFixed(1)}px`);
+            heroArt.style.setProperty('--glass-y', `${glassY.toFixed(1)}px`);
+          } else {
+            heroArt.style.setProperty('--glass-x', '0px');
+            heroArt.style.setProperty('--glass-y', '0px');
+          }
+          pointerReadout.textContent = `X ${String(x).padStart(4, '0')} · Y ${String(y).padStart(4, '0')}`;
+          pointerRig.classList.add('is-visible');
+          pointerFrame = 0;
+        });
+      }, { passive: true });
+      window.addEventListener('pointerout', event => {
+        if (!event.relatedTarget) {
+          pointerRig.classList.remove('is-visible');
+          cursorLight.classList.remove('is-visible');
+          heroArt.style.setProperty('--glass-x', '0px');
+          heroArt.style.setProperty('--glass-y', '0px');
+        }
+      }, { passive: true });
+    }
+
+    const shotDialog = document.querySelector('.shot-dialog');
+    const dialogImage = shotDialog.querySelector('img');
+    const dialogCaption = shotDialog.querySelector('p');
+    document.querySelectorAll('.shot-open').forEach(button => button.addEventListener('click', () => {
+      dialogImage.src = button.dataset.shot;
+      dialogImage.alt = button.querySelector('img').alt;
+      dialogCaption.textContent = button.dataset.caption;
+      shotDialog.showModal();
+    }));
+    shotDialog.querySelector('.dialog-close').addEventListener('click', () => shotDialog.close());
+    shotDialog.addEventListener('click', event => {
+      if (event.target === shotDialog) shotDialog.close();
+    });
+
+    const copyUpiButton = document.querySelector('#copy-upi');
+    const upiStatus = document.querySelector('#upi-status');
+    const upiAddress = document.querySelector('#upi-id').textContent.trim();
+    copyUpiButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(upiAddress);
+        } else {
+          const copyField = document.createElement('textarea');
+          copyField.value = upiAddress;
+          copyField.setAttribute('readonly', '');
+          copyField.style.position = 'fixed';
+          copyField.style.opacity = '0';
+          document.body.appendChild(copyField);
+          copyField.select();
+          const copied = document.execCommand('copy');
+          copyField.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        upiStatus.textContent = 'UPI ID copied. Choose an amount in your UPI app.';
+        copyUpiButton.textContent = 'Copied ✓';
+        window.setTimeout(() => { copyUpiButton.textContent = 'Copy UPI ID'; }, 2200);
+      } catch {
+        upiStatus.textContent = 'Copy didn’t work. Select the UPI ID above to copy it manually.';
+      }
+    });
+
+    const shotFilters = document.querySelectorAll('.shot-filter');
+    const shotCards = document.querySelectorAll('.shot-card[data-category]');
+    shotFilters.forEach(filter => filter.addEventListener('click', () => {
+      const value = filter.dataset.filter;
+      shotFilters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+      shotCards.forEach(card => {
+        const visible = value === 'all' || card.dataset.category === value;
+        card.hidden = !visible;
+        if (visible) card.classList.add('is-visible');
+      });
+    }));
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+    }
+
+    // Dynamic Live GitHub Downloads sync
+    (async function fetchLiveDownloads() {
+      try {
+        const res = await fetch('https://api.github.com/repos/muthumanikandanb2005-ux/PulseMusic/releases');
+        if (res.ok) {
+          const rels = await res.json();
+          let count = 0;
+          if (Array.isArray(rels)) {
+            for (const r of rels) {
+              for (const a of (r.assets || [])) {
+                count += (a.download_count || 0);
+              }
+            }
+          }
+          if (count > 0) {
+            const ghEl = document.getElementById('hero-github-count');
+            if (ghEl) ghEl.textContent = count.toLocaleString() + '+';
+            const totEl = document.getElementById('hero-total-count');
+            if (totEl) totEl.textContent = (40000 + count).toLocaleString() + '+';
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ed323982-2620-4478-bc10-c44413529a00" data-app-host="app.netlify.com" data-account-tier="free"></script>
